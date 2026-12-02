@@ -1,0 +1,19 @@
+# ROS 2 / colcon derleme ciktilari
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# Degerlendirme ciktilari (koda dahil degil; koarak uretilir)
+# ~/eval_results altinda; docs/olcum/ icine secilenler elle kopyalanir
+
+# Editor / OS
+*.swp
+*~
+.vscode/
+.DS_Store

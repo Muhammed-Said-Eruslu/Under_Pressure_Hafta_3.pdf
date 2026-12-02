@@ -1,0 +1,13 @@
+# DVL (hiz) sensor simulasyonu parametreleri (sensor_sim)
+# Gercek govde hizina Gauss gurultusu (std) + sabit SAPMA (bias) eklenir.
+# dropout_start >= 0 ise o sim aninda dropout_dur saniye yayin durur.
+sensor_sim:
+  ros__parameters:
+    use_sim_time: true
+    dvl_noise_std: 0.02       # m/s
+    dvl_bias_x: 0.008         # m/s ileri sapma
+    dvl_bias_y: -0.004        # m/s yanal sapma
+    publish_rate: 20.0        # Hz
+    dropout_start: -1.0       # s (sim), <0 = kesinti yok
+    dropout_dur: 5.0          # s
+    seed: 12345

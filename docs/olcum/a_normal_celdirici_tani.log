@@ -1,0 +1,630 @@
+[INFO] [launch]: All log files can be found below /home/saide/.ros/log/2026-12-03-01-42-30-525642-Said-9157
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: [week3] maze=a lighting=normal baslangic=(0.900,0.900,1.5708) hedef=(8.100,2.700) label=a_normal
+[INFO] [nohup-1]: process started with pid [9160]
+[INFO] [parameter_bridge-2]: process started with pid [9162]
+[INFO] [heartbeat_publisher-3]: process started with pid [9164]
+[INFO] [heartbeat_subscriber-4]: process started with pid [9166]
+[INFO] [camera_monitor-5]: process started with pid [9168]
+[parameter_bridge-2] [INFO] [1796251350.695668241] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/camera/image_raw (ignition.msgs.Image) -> /camera/image_raw (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1796251350.699454136] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/imu/data (ignition.msgs.IMU) -> /imu/data (sensor_msgs/msg/Imu)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1796251350.700919470] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/ocean_current (geometry_msgs/msg/Vector3) -> /ocean_current (ignition.msgs.Vector3d)] (Lazy 0)
+[heartbeat_publisher-3] [INFO] [1796251352.374842306] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 0"
+[heartbeat_subscriber-4] [INFO] [1796251352.377879858] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 0"
+[camera_monitor-5] [INFO] [1796251352.832958640] [camera_monitor]: genislik=0 yukseklik=0 encoding=- toplam=0 | +0 mesaj/s | hedef yok
+[heartbeat_publisher-3] [INFO] [1796251353.355254850] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 1"
+[heartbeat_subscriber-4] [INFO] [1796251353.355675643] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 1"
+[camera_monitor-5] [INFO] [1796251353.820955550] [camera_monitor]: genislik=0 yukseklik=0 encoding=- toplam=0 | +0 mesaj/s | hedef yok
+[heartbeat_publisher-3] [INFO] [1796251354.355182345] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 2"
+[heartbeat_subscriber-4] [INFO] [1796251354.355491745] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 2"
+[INFO] [create-6]: process started with pid [9273]
+[camera_monitor-5] [INFO] [1796251354.821233702] [camera_monitor]: genislik=0 yukseklik=0 encoding=- toplam=0 | VERI YOK (aktarim kesik) | hedef yok
+[create-6] [INFO] [1796251355.075870902] [ros_gz_sim]: Requested creation of entity.
+[create-6] [INFO] [1796251355.076148464] [ros_gz_sim]: OK creation of entity.
+[INFO] [create-6]: process has finished cleanly [pid 9273]
+[heartbeat_publisher-3] [INFO] [1796251355.355649586] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 3"
+[heartbeat_subscriber-4] [INFO] [1796251355.356190937] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 3"
+[camera_monitor-5] [INFO] [1796251355.824133744] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=8 | +8 mesaj/s | hedef yok
+[heartbeat_publisher-3] [INFO] [1796251356.355890035] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 4"
+[heartbeat_subscriber-4] [INFO] [1796251356.356228001] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 4"
+[camera_monitor-5] [INFO] [1796251356.821266091] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=15 | +7 mesaj/s | hedef yok
+[heartbeat_publisher-3] [INFO] [1796251357.355909904] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 5"
+[heartbeat_subscriber-4] [INFO] [1796251357.356375012] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 5"
+[INFO] [parameter_bridge-7]: process started with pid [9362]
+[INFO] [red_target_detector-8]: process started with pid [9364]
+[INFO] [sensor_sim-9]: process started with pid [9366]
+[INFO] [state_estimator-10]: process started with pid [9368]
+[INFO] [maze_explorer-11]: process started with pid [9370]
+[INFO] [mission_evaluator-12]: process started with pid [9372]
+[camera_monitor-5] [INFO] [1796251357.822166386] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=21 | +6 mesaj/s | hedef yok
+[parameter_bridge-7] [INFO] [1796251358.204955949] [week3_bridge]: Creating GZ->ROS Bridge: [/scan (ignition.msgs.LaserScan) -> /scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-7] [INFO] [1796251358.268692376] [week3_bridge]: Creating GZ->ROS Bridge: [/mag (ignition.msgs.Magnetometer) -> /mag (sensor_msgs/msg/MagneticField)] (Lazy 0)
+[parameter_bridge-7] [INFO] [1796251358.272459728] [week3_bridge]: Creating GZ->ROS Bridge: [/auv/ground_truth (ignition.msgs.Odometry) -> /auv/ground_truth (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-7] [INFO] [1796251358.279840888] [week3_bridge]: Creating ROS->GZ Bridge: [/auv/cmd_vel (geometry_msgs/msg/Twist) -> /auv/cmd_vel (ignition.msgs.Twist)] (Lazy 0)
+[parameter_bridge-7] [INFO] [1796251358.285774858] [week3_bridge]: Creating GZ->ROS Bridge: [/auv/contacts (ignition.msgs.Contacts) -> /auv/contacts (ros_gz_interfaces/msg/Contacts)] (Lazy 0)
+[parameter_bridge-7] [INFO] [1796251358.293313630] [week3_bridge]: Creating GZ->ROS Bridge: [/clock (ignition.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[heartbeat_publisher-3] [INFO] [1796251358.356857823] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 6"
+[heartbeat_subscriber-4] [INFO] [1796251358.357289779] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 6"
+[sensor_sim-9] [INFO] [1796251358.816115644] [sensor_sim]: sensor_sim basladi: DVL gurultu std=0.02 m/s, bias=(0.03, -0.015) m/s
+[camera_monitor-5] [INFO] [1796251358.822352026] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=25 | +4 mesaj/s | hedef yok
+[maze_explorer-11] [INFO] [1796251359.289495339] [maze_explorer]: maze_explorer basladi: EXPLORE (hucre-tabanli sag-el), hucre=1.8m, yon=1
+[state_estimator-10] [INFO] [1796251359.356009938] [state_estimator]: state_estimator (EKF) basladi: 50 Hz, baslangic=(0.90,0.90,90deg)
+[heartbeat_publisher-3] [INFO] [1796251359.357687887] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 7"
+[heartbeat_subscriber-4] [INFO] [1796251359.358144731] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 7"
+[maze_explorer-11] [INFO] [1796251359.585429345] [maze_explorer]: [DECIDE] hucre=(0, 0) h=1 sag=0.82 on=4.42 sol=0.81 blok=[] -> dene=1
+[parameter_bridge-7] [INFO] [1796251359.589177030] [week3_bridge]: Passing message from ROS geometry_msgs/msg/Twist to Gazebo gz.msgs.Twist (showing msg only once per type)
+[red_target_detector-8] [INFO] [1796251359.778665548] [red_target_detector]: Basladi. hsv_lower=[170, 120, 50] hsv_upper=[8, 255, 255] min_area=150
+[red_target_detector-8] [INFO] [1796251359.781708100] [red_target_detector]: kare=0 (+0/s) | durum=YOK | merkez=- | alan=- | ort_sure=-
+[camera_monitor-5] [INFO] [1796251359.822795823] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=33 | +8 mesaj/s | hedef yok
+[mission_evaluator-12] [INFO] [1796251360.084696616] [mission_evaluator]: mission_evaluator basladi: label=a_normal, timeout=600s, hedef=(8.10,2.70)
+[heartbeat_subscriber-4] [INFO] [1796251360.356587357] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 8"
+[heartbeat_publisher-3] [INFO] [1796251360.356979894] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 8"
+[red_target_detector-8] [INFO] [1796251360.423688394] [red_target_detector]: kare=5 (+5/s) | durum=YOK | merkez=- | alan=- | ort_sure=13.0 ms
+[maze_explorer-11] [INFO] [1796251360.587874170] [maze_explorer]: [EXPLORE] poz=(0.90,1.24,90) hucre=(0, 0) yon=1 nav=DRIVE v=0.42 w=-0.00
+[camera_monitor-5] [INFO] [1796251360.822388076] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=39 | +6 mesaj/s | hedef yok
+[heartbeat_publisher-3] [INFO] [1796251361.356026834] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 9"
+[heartbeat_subscriber-4] [INFO] [1796251361.356313853] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 9"
+[red_target_detector-8] [INFO] [1796251361.489935319] [red_target_detector]: kare=11 (+6/s) | durum=YOK | merkez=- | alan=- | ort_sure=11.3 ms
+[maze_explorer-11] [INFO] [1796251361.654242221] [maze_explorer]: [EXPLORE] poz=(0.90,1.68,90) hucre=(0, 0) yon=1 nav=DRIVE v=0.42 w=-0.00
+[camera_monitor-5] [INFO] [1796251361.825513859] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=45 | +6 mesaj/s | hedef yok
+[heartbeat_publisher-3] [INFO] [1796251362.356697774] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 10"
+[heartbeat_subscriber-4] [INFO] [1796251362.357814278] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 10"
+[red_target_detector-8] [INFO] [1796251362.556733108] [red_target_detector]: kare=16 (+5/s) | durum=YOK | merkez=- | alan=- | ort_sure=11.9 ms
+[maze_explorer-11] [INFO] [1796251362.716367530] [maze_explorer]: [EXPLORE] poz=(0.90,2.13,90) hucre=(0, 0) yon=1 nav=DRIVE v=0.42 w=-0.00
+[camera_monitor-5] [INFO] [1796251362.822325197] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=50 | +5 mesaj/s | hedef yok
+[heartbeat_publisher-3] [INFO] [1796251363.356800197] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 11"
+[heartbeat_subscriber-4] [INFO] [1796251363.357154693] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 11"
+[red_target_detector-8] [INFO] [1796251363.611755545] [red_target_detector]: kare=25 (+9/s) | durum=YOK | merkez=- | alan=- | ort_sure=9.9 ms
+[maze_explorer-11] [INFO] [1796251363.782671764] [maze_explorer]: [EXPLORE] poz=(0.90,2.46,90) hucre=(0, 0) yon=1 nav=DRIVE v=0.21 w=0.01
+[camera_monitor-5] [INFO] [1796251363.821822907] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=57 | +7 mesaj/s | hedef yok
+[maze_explorer-11] [INFO] [1796251364.000969164] [maze_explorer]: [DECIDE] hucre=(0, 1) h=1 sag=0.81 on=0.84 sol=0.82 blok=[] -> dene=1
+[heartbeat_publisher-3] [INFO] [1796251364.356000453] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 12"
+[heartbeat_subscriber-4] [INFO] [1796251364.357106238] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 12"
+[red_target_detector-8] [INFO] [1796251364.707074209] [red_target_detector]: kare=33 (+8/s) | durum=YOK | merkez=- | alan=- | ort_sure=11.4 ms
+[camera_monitor-5] [INFO] [1796251364.826529036] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=64 | +7 mesaj/s | hedef yok
+[maze_explorer-11] [INFO] [1796251364.884337755] [maze_explorer]: [EXPLORE] poz=(0.90,2.75,90) hucre=(0, 1) yon=1 nav=DRIVE v=0.42 w=-0.00
+[heartbeat_publisher-3] [INFO] [1796251365.356864840] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 13"
+[heartbeat_subscriber-4] [INFO] [1796251365.357498357] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 13"
+[camera_monitor-5] [INFO] [1796251365.822341440] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=72 | +8 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251365.839607360] [red_target_detector]: kare=42 (+9/s) | durum=YOK | merkez=- | alan=- | ort_sure=12.0 ms
+[maze_explorer-11] [INFO] [1796251366.025022529] [maze_explorer]: [EXPLORE] poz=(0.90,3.18,90) hucre=(0, 1) yon=1 nav=DRIVE v=0.42 w=-0.00
+[heartbeat_publisher-3] [INFO] [1796251366.356433590] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 14"
+[heartbeat_subscriber-4] [INFO] [1796251366.357480402] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 14"
+[camera_monitor-5] [INFO] [1796251366.823403156] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=75 | +3 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251367.044967387] [red_target_detector]: kare=45 (+3/s) | durum=YOK | merkez=- | alan=- | ort_sure=12.6 ms
+[maze_explorer-11] [INFO] [1796251367.223028085] [maze_explorer]: [EXPLORE] poz=(0.90,3.59,90) hucre=(0, 1) yon=1 nav=DRIVE v=0.42 w=0.00
+[heartbeat_publisher-3] [INFO] [1796251367.358049438] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 15"
+[heartbeat_subscriber-4] [INFO] [1796251367.359402608] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 15"
+[camera_monitor-5] [INFO] [1796251367.821968166] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=76 | +1 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251368.221754478] [red_target_detector]: kare=48 (+3/s) | durum=YOK | merkez=- | alan=- | ort_sure=14.5 ms
+[heartbeat_publisher-3] [INFO] [1796251368.356453749] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 16"
+[heartbeat_subscriber-4] [INFO] [1796251368.363688618] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 16"
+[maze_explorer-11] [INFO] [1796251368.412315363] [maze_explorer]: [EXPLORE] poz=(0.90,4.01,90) hucre=(0, 1) yon=1 nav=DRIVE v=0.21 w=0.00
+[camera_monitor-5] [INFO] [1796251368.826857055] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=81 | +5 mesaj/s | hedef yok
+[heartbeat_publisher-3] [INFO] [1796251369.356112673] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 17"
+[heartbeat_subscriber-4] [INFO] [1796251369.356601773] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 17"
+[red_target_detector-8] [INFO] [1796251369.385190783] [red_target_detector]: kare=53 (+5/s) | durum=YOK | merkez=- | alan=- | ort_sure=13.8 ms
+[maze_explorer-11] [INFO] [1796251369.563101808] [maze_explorer]: [EXPLORE] poz=(0.90,4.24,90) hucre=(0, 1) yon=1 nav=DRIVE v=0.21 w=-0.00
+[camera_monitor-5] [INFO] [1796251369.822279030] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=87 | +6 mesaj/s | hedef yok
+[maze_explorer-11] [INFO] [1796251369.853072655] [maze_explorer]: [DECIDE] hucre=(0, 2) h=1 sag=2.60 on=0.84 sol=0.83 blok=[] -> dene=0
+[heartbeat_publisher-3] [INFO] [1796251370.355984676] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 18"
+[heartbeat_subscriber-4] [INFO] [1796251370.356394775] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 18"
+[red_target_detector-8] [INFO] [1796251370.577772619] [red_target_detector]: kare=62 (+9/s) | durum=YOK | merkez=- | alan=- | ort_sure=12.9 ms
+[maze_explorer-11] [INFO] [1796251370.752905226] [maze_explorer]: [EXPLORE] poz=(0.91,4.34,59) hucre=(0, 2) yon=0 nav=DRIVE v=0.00 w=-0.90
+[camera_monitor-5] [INFO] [1796251370.822009300] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=94 | +7 mesaj/s | hedef yok
+[heartbeat_publisher-3] [INFO] [1796251371.356131537] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 19"
+[heartbeat_subscriber-4] [INFO] [1796251371.356555110] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 19"
+[red_target_detector-8] [INFO] [1796251371.730395487] [red_target_detector]: kare=70 (+8/s) | durum=YOK | merkez=- | alan=- | ort_sure=14.7 ms
+[camera_monitor-5] [INFO] [1796251371.822106661] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=100 | +6 mesaj/s | hedef yok
+[maze_explorer-11] [INFO] [1796251371.913179118] [maze_explorer]: [EXPLORE] poz=(0.94,4.35,16) hucre=(0, 2) yon=0 nav=DRIVE v=0.00 w=-0.34
+[heartbeat_publisher-3] [INFO] [1796251372.356351527] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 20"
+[heartbeat_subscriber-4] [INFO] [1796251372.357187005] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 20"
+[camera_monitor-5] [INFO] [1796251372.821993897] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=104 | +4 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251372.839912874] [red_target_detector]: kare=74 (+4/s) | durum=YOK | merkez=- | alan=- | ort_sure=12.4 ms
+[maze_explorer-11] [INFO] [1796251373.006086028] [maze_explorer]: [EXPLORE] poz=(1.19,4.38,5) hucre=(0, 2) yon=0 nav=DRIVE v=0.42 w=-0.02
+[heartbeat_subscriber-4] [INFO] [1796251373.356975772] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 21"
+[heartbeat_publisher-3] [INFO] [1796251373.357618687] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 21"
+[camera_monitor-5] [INFO] [1796251373.822754787] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=111 | +7 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251373.916714093] [red_target_detector]: kare=82 (+8/s) | durum=YOK | merkez=- | alan=- | ort_sure=10.3 ms
+[maze_explorer-11] [INFO] [1796251374.077374658] [maze_explorer]: [EXPLORE] poz=(1.60,4.41,4) hucre=(0, 2) yon=0 nav=DRIVE v=0.42 w=0.02
+[heartbeat_publisher-3] [INFO] [1796251374.359717181] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 22"
+[heartbeat_subscriber-4] [INFO] [1796251374.359979758] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 22"
+[camera_monitor-5] [INFO] [1796251374.821574497] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=117 | +6 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251374.988943431] [red_target_detector]: kare=87 (+5/s) | durum=YOK | merkez=- | alan=- | ort_sure=9.6 ms
+[maze_explorer-11] [INFO] [1796251375.155858577] [maze_explorer]: [EXPLORE] poz=(2.01,4.44,5) hucre=(0, 2) yon=0 nav=DRIVE v=0.42 w=0.02
+[heartbeat_subscriber-4] [INFO] [1796251375.357062323] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 23"
+[heartbeat_publisher-3] [INFO] [1796251375.357164759] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 23"
+[camera_monitor-5] [INFO] [1796251375.821995058] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=123 | +6 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251376.082451857] [red_target_detector]: kare=95 (+8/s) | durum=YOK | merkez=- | alan=- | ort_sure=10.3 ms
+[maze_explorer-11] [INFO] [1796251376.256829053] [maze_explorer]: [EXPLORE] poz=(2.35,4.47,5) hucre=(0, 2) yon=0 nav=DRIVE v=0.21 w=0.01
+[heartbeat_publisher-3] [INFO] [1796251376.356318104] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 24"
+[heartbeat_subscriber-4] [INFO] [1796251376.358316665] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 24"
+[camera_monitor-5] [INFO] [1796251376.822086722] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=130 | +7 mesaj/s | hedef yok
+[maze_explorer-11] [INFO] [1796251376.932019635] [maze_explorer]: [DECIDE] hucre=(1, 2) h=0 sag=0.61 on=0.85 sol=2.76 blok=[] -> dene=1
+[red_target_detector-8] [INFO] [1796251377.144561130] [red_target_detector]: kare=102 (+7/s) | durum=YOK | merkez=- | alan=- | ort_sure=10.0 ms
+[maze_explorer-11] [INFO] [1796251377.300685673] [maze_explorer]: [EXPLORE] poz=(2.51,4.48,18) hucre=(1, 2) yon=1 nav=DRIVE v=0.00 w=0.90
+[heartbeat_publisher-3] [INFO] [1796251377.356118857] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 25"
+[heartbeat_subscriber-4] [INFO] [1796251377.360748923] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 25"
+[camera_monitor-5] [INFO] [1796251377.822098564] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=136 | +6 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251378.193214256] [red_target_detector]: kare=106 (+4/s) | durum=YOK | merkez=- | alan=- | ort_sure=7.5 ms
+[maze_explorer-11] [INFO] [1796251378.354749003] [maze_explorer]: [EXPLORE] poz=(2.53,4.51,67) hucre=(1, 2) yon=1 nav=DRIVE v=0.00 w=0.55
+[heartbeat_publisher-3] [INFO] [1796251378.355672688] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 26"
+[heartbeat_subscriber-4] [INFO] [1796251378.356482835] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 26"
+[camera_monitor-5] [INFO] [1796251378.821202063] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=140 | +4 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251379.246336158] [red_target_detector]: kare=112 (+6/s) | durum=YOK | merkez=- | alan=- | ort_sure=7.4 ms
+[heartbeat_publisher-3] [INFO] [1796251379.355874233] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 27"
+[heartbeat_subscriber-4] [INFO] [1796251379.356290091] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 27"
+[maze_explorer-11] [INFO] [1796251379.405063028] [maze_explorer]: [EXPLORE] poz=(2.56,4.67,83) hucre=(1, 2) yon=1 nav=DRIVE v=0.42 w=0.06
+[camera_monitor-5] [INFO] [1796251379.821257497] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=144 | +4 mesaj/s | hedef yok
+[red_target_detector-8] [WARN] [1796251380.291058377] [red_target_detector]: Goruntu akisi 1.0 s yok -> tespit yok durumuna gecildi
+[red_target_detector-8] [INFO] [1796251380.292389348] [red_target_detector]: kare=113 (+0/s) | AKIS YOK (1.0 s) | durum=YOK
+[heartbeat_publisher-3] [INFO] [1796251380.355666971] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 28"
+[heartbeat_subscriber-4] [INFO] [1796251380.355880680] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 28"
+[maze_explorer-11] [INFO] [1796251380.446261195] [maze_explorer]: [EXPLORE] poz=(2.60,5.08,85) hucre=(1, 2) yon=1 nav=DRIVE v=0.42 w=0.00
+[red_target_detector-8] [INFO] [1796251380.510177847] [red_target_detector]: Goruntu akisi yeniden basladi
+[camera_monitor-5] [INFO] [1796251380.821592610] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=146 | +2 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251381.329829286] [red_target_detector]: kare=119 (+6/s) | durum=YOK | merkez=- | alan=- | ort_sure=8.9 ms
+[heartbeat_publisher-3] [INFO] [1796251381.355770523] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 29"
+[heartbeat_subscriber-4] [INFO] [1796251381.356998936] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 29"
+[maze_explorer-11] [INFO] [1796251381.491582727] [maze_explorer]: [EXPLORE] poz=(2.63,5.49,85) hucre=(1, 2) yon=1 nav=DRIVE v=0.42 w=-0.00
+[camera_monitor-5] [INFO] [1796251381.821305232] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=153 | +7 mesaj/s | hedef yok
+[heartbeat_publisher-3] [INFO] [1796251382.355356489] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 30"
+[heartbeat_subscriber-4] [INFO] [1796251382.356192276] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 30"
+[red_target_detector-8] [INFO] [1796251382.376965631] [red_target_detector]: kare=125 (+6/s) | durum=YOK | merkez=- | alan=- | ort_sure=7.8 ms
+[maze_explorer-11] [INFO] [1796251382.534579568] [maze_explorer]: [EXPLORE] poz=(2.66,5.89,85) hucre=(1, 2) yon=1 nav=DRIVE v=0.21 w=-0.01
+[camera_monitor-5] [INFO] [1796251382.821565799] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=158 | +5 mesaj/s | hedef yok
+[heartbeat_publisher-3] [INFO] [1796251383.356653206] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 31"
+[heartbeat_subscriber-4] [INFO] [1796251383.356933385] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 31"
+[red_target_detector-8] [INFO] [1796251383.450373833] [red_target_detector]: kare=130 (+5/s) | durum=YOK | merkez=- | alan=- | ort_sure=9.0 ms
+[maze_explorer-11] [INFO] [1796251383.563632472] [maze_explorer]: [DECIDE] hucre=(1, 3) h=1 sag=1.68 on=0.84 sol=0.74 blok=[] -> dene=0
+[maze_explorer-11] [INFO] [1796251383.622677201] [maze_explorer]: [EXPLORE] poz=(2.68,6.10,85) hucre=(1, 3) yon=0 nav=DRIVE v=0.00 w=-0.90
+[camera_monitor-5] [INFO] [1796251383.822168313] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=165 | +7 mesaj/s | hedef yok
+[heartbeat_publisher-3] [INFO] [1796251384.359781535] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 32"
+[heartbeat_subscriber-4] [INFO] [1796251384.359986427] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 32"
+[red_target_detector-8] [INFO] [1796251384.568211922] [red_target_detector]: kare=137 (+7/s) | durum=YOK | merkez=- | alan=- | ort_sure=12.8 ms
+[maze_explorer-11] [INFO] [1796251384.734489667] [maze_explorer]: [EXPLORE] poz=(2.70,6.13,39) hucre=(1, 3) yon=0 nav=DRIVE v=0.00 w=-0.90
+[camera_monitor-5] [INFO] [1796251384.821617274] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=170 | +5 mesaj/s | hedef yok
+[heartbeat_publisher-3] [INFO] [1796251385.355958491] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 33"
+[heartbeat_subscriber-4] [INFO] [1796251385.356988038] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 33"
+[red_target_detector-8] [INFO] [1796251385.769654035] [red_target_detector]: kare=144 (+7/s) | durum=YOK | merkez=- | alan=- | ort_sure=13.3 ms
+[camera_monitor-5] [INFO] [1796251385.821912404] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=176 | +6 mesaj/s | hedef yok
+[maze_explorer-11] [INFO] [1796251385.936216488] [maze_explorer]: [EXPLORE] poz=(2.75,6.15,9) hucre=(1, 3) yon=0 nav=DRIVE v=0.42 w=-0.11
+[heartbeat_publisher-3] [INFO] [1796251386.355835733] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 34"
+[heartbeat_subscriber-4] [INFO] [1796251386.356439683] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 34"
+[camera_monitor-5] [INFO] [1796251386.821590458] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=180 | +4 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251386.834268429] [red_target_detector]: kare=149 (+5/s) | durum=YOK | merkez=- | alan=- | ort_sure=10.1 ms
+[maze_explorer-11] [INFO] [1796251386.996055892] [maze_explorer]: [EXPLORE] poz=(3.16,6.19,5) hucre=(1, 3) yon=0 nav=DRIVE v=0.42 w=0.01
+[heartbeat_publisher-3] [INFO] [1796251387.355803635] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 35"
+[heartbeat_subscriber-4] [INFO] [1796251387.356158362] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 35"
+[camera_monitor-5] [INFO] [1796251387.821572462] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=184 | +4 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251387.886690402] [red_target_detector]: kare=153 (+4/s) | durum=YOK | merkez=- | alan=- | ort_sure=7.3 ms
+[maze_explorer-11] [INFO] [1796251388.043864370] [maze_explorer]: [EXPLORE] poz=(3.57,6.21,5) hucre=(1, 3) yon=0 nav=DRIVE v=0.42 w=0.01
+[heartbeat_publisher-3] [INFO] [1796251388.355464736] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 36"
+[heartbeat_subscriber-4] [INFO] [1796251388.356080742] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 36"
+[camera_monitor-5] [INFO] [1796251388.822228508] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=185 | +1 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251388.949239096] [red_target_detector]: kare=155 (+2/s) | durum=YOK | merkez=- | alan=- | ort_sure=10.1 ms
+[maze_explorer-11] [INFO] [1796251389.113145060] [maze_explorer]: [EXPLORE] poz=(3.99,6.25,5) hucre=(1, 3) yon=0 nav=DRIVE v=0.42 w=0.02
+[heartbeat_publisher-3] [INFO] [1796251389.356052042] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 37"
+[heartbeat_subscriber-4] [INFO] [1796251389.358883047] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 37"
+[mission_evaluator-12] [WARN] [1796251389.715325138] [mission_evaluator]: CARPISMA #1 (sim t=32.7, engel=distractor_blue::link::collision)
+[camera_monitor-5] [INFO] [1796251389.821851531] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=191 | +6 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251390.100913033] [red_target_detector]: kare=162 (+7/s) | durum=YOK | merkez=- | alan=- | ort_sure=11.5 ms
+[maze_explorer-11] [INFO] [1796251390.267840106] [maze_explorer]: [EXPLORE] poz=(4.18,6.27,6) hucre=(1, 3) yon=0 nav=DRIVE v=0.21 w=-0.00
+[heartbeat_publisher-3] [INFO] [1796251390.356416773] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 38"
+[heartbeat_subscriber-4] [INFO] [1796251390.359099064] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 38"
+[camera_monitor-5] [INFO] [1796251390.821433172] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=195 | +4 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251391.169674801] [red_target_detector]: kare=168 (+6/s) | durum=YOK | merkez=- | alan=- | ort_sure=10.4 ms
+[maze_explorer-11] [INFO] [1796251391.334363933] [maze_explorer]: [EXPLORE] poz=(4.23,6.27,8) hucre=(1, 3) yon=0 nav=DRIVE v=0.21 w=-0.05
+[heartbeat_subscriber-4] [INFO] [1796251391.356844117] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 39"
+[heartbeat_publisher-3] [INFO] [1796251391.357082068] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 39"
+[camera_monitor-5] [INFO] [1796251391.821650769] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=202 | +7 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251392.246366628] [red_target_detector]: kare=176 (+8/s) | durum=YOK | merkez=- | alan=- | ort_sure=10.6 ms
+[heartbeat_publisher-3] [INFO] [1796251392.355967126] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 40"
+[heartbeat_subscriber-4] [INFO] [1796251392.357163944] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 40"
+[maze_explorer-11] [INFO] [1796251392.417425588] [maze_explorer]: [EXPLORE] poz=(4.28,6.28,11) hucre=(2, 3) yon=0 nav=DECIDE v=0.00 w=0.00
+[camera_monitor-5] [INFO] [1796251392.822410709] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=211 | +9 mesaj/s | hedef yok
+[maze_explorer-11] [INFO] [1796251392.925249158] [maze_explorer]: [DECIDE] hucre=(2, 3) h=0 sag=0.48 on=0.57 sol=1.16 blok=[] -> dene=0
+[red_target_detector-8] [INFO] [1796251393.355814135] [red_target_detector]: kare=184 (+8/s) | durum=YOK | merkez=- | alan=- | ort_sure=10.6 ms
+[heartbeat_publisher-3] [INFO] [1796251393.356072456] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 41"
+[heartbeat_subscriber-4] [INFO] [1796251393.356899744] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 41"
+[maze_explorer-11] [INFO] [1796251393.548347193] [maze_explorer]: [EXPLORE] poz=(4.30,6.28,9) hucre=(2, 3) yon=0 nav=DRIVE v=0.00 w=-0.27
+[camera_monitor-5] [INFO] [1796251393.822523382] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=218 | +7 mesaj/s | hedef yok
+[heartbeat_publisher-3] [INFO] [1796251394.358543843] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 42"
+[heartbeat_subscriber-4] [INFO] [1796251394.361356174] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 42"
+[red_target_detector-8] [INFO] [1796251394.569677561] [red_target_detector]: kare=193 (+9/s) | durum=YOK | merkez=- | alan=- | ort_sure=14.8 ms
+[maze_explorer-11] [INFO] [1796251394.800817767] [maze_explorer]: [EXPLORE] poz=(4.32,6.29,7) hucre=(2, 3) yon=0 nav=DRIVE v=0.42 w=-0.19
+[camera_monitor-5] [INFO] [1796251394.821994643] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=225 | +7 mesaj/s | hedef yok
+[heartbeat_publisher-3] [INFO] [1796251395.356783987] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 43"
+[heartbeat_subscriber-4] [INFO] [1796251395.357105596] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 43"
+[red_target_detector-8] [INFO] [1796251395.722804842] [red_target_detector]: kare=200 (+7/s) | durum=YOK | merkez=- | alan=- | ort_sure=13.2 ms
+[camera_monitor-5] [INFO] [1796251395.821548896] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=232 | +7 mesaj/s | hedef yok
+[maze_explorer-11] [INFO] [1796251395.888676505] [maze_explorer]: [EXPLORE] poz=(4.36,6.29,8) hucre=(2, 3) yon=0 nav=DRIVE v=0.00 w=-0.25
+[heartbeat_publisher-3] [INFO] [1796251396.355520300] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 44"
+[heartbeat_subscriber-4] [INFO] [1796251396.356982971] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 44"
+[red_target_detector-8] [INFO] [1796251396.814484567] [red_target_detector]: kare=207 (+7/s) | durum=YOK | merkez=- | alan=- | ort_sure=9.4 ms
+[camera_monitor-5] [INFO] [1796251396.822330066] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=238 | +6 mesaj/s | hedef yok
+[maze_explorer-11] [INFO] [1796251396.994733034] [maze_explorer]: [EXPLORE] poz=(4.40,6.30,7) hucre=(2, 3) yon=0 nav=DRIVE v=0.00 w=-0.23
+[heartbeat_subscriber-4] [INFO] [1796251397.356430328] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 45"
+[heartbeat_publisher-3] [INFO] [1796251397.357013787] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 45"
+[camera_monitor-5] [INFO] [1796251397.821699342] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=246 | +8 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251397.935047850] [red_target_detector]: kare=215 (+8/s) | durum=YOK | merkez=- | alan=- | ort_sure=13.3 ms
+[maze_explorer-11] [INFO] [1796251398.113027407] [maze_explorer]: [BLOK] hucre=(2, 3) yon=0 gercek duvar
+[maze_explorer-11] [INFO] [1796251398.114116513] [maze_explorer]: [EXPLORE] poz=(4.43,6.30,10) hucre=(2, 3) yon=0 nav=DECIDE v=0.00 w=0.00
+[heartbeat_subscriber-4] [INFO] [1796251398.356505188] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 46"
+[heartbeat_publisher-3] [INFO] [1796251398.356701136] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 46"
+[maze_explorer-11] [INFO] [1796251398.586210800] [maze_explorer]: [DECIDE] hucre=(2, 3) h=0 sag=0.47 on=0.59 sol=1.17 blok=[0] -> dene=2
+[camera_monitor-5] [INFO] [1796251398.821587566] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=253 | +7 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251399.026157559] [red_target_detector]: kare=222 (+7/s) | durum=YOK | merkez=- | alan=- | ort_sure=10.2 ms
+[maze_explorer-11] [INFO] [1796251399.186277764] [maze_explorer]: [EXPLORE] poz=(4.46,6.31,30) hucre=(2, 3) yon=2 nav=DRIVE v=0.00 w=0.90
+[heartbeat_publisher-3] [INFO] [1796251399.356286728] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 47"
+[heartbeat_subscriber-4] [INFO] [1796251399.356921775] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 47"
+[mission_evaluator-12] [WARN] [1796251399.732007734] [mission_evaluator]: CARPISMA #2 (sim t=41.7, engel=distractor_blue::link::collision)
+[camera_monitor-5] [INFO] [1796251399.821445315] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=261 | +8 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251400.088614539] [red_target_detector]: kare=230 (+8/s) | durum=YOK | merkez=- | alan=- | ort_sure=8.8 ms
+[maze_explorer-11] [INFO] [1796251400.259585467] [maze_explorer]: [EXPLORE] poz=(4.46,6.30,72) hucre=(2, 3) yon=2 nav=DRIVE v=0.00 w=0.90
+[heartbeat_publisher-3] [INFO] [1796251400.355757968] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 48"
+[heartbeat_subscriber-4] [INFO] [1796251400.357064711] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 48"
+[camera_monitor-5] [INFO] [1796251400.821408747] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=267 | +6 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251401.188724627] [red_target_detector]: kare=238 (+8/s) | durum=YOK | merkez=- | alan=- | ort_sure=10.0 ms
+[maze_explorer-11] [INFO] [1796251401.347119831] [maze_explorer]: [EXPLORE] poz=(4.46,6.33,123) hucre=(2, 3) yon=2 nav=DRIVE v=0.00 w=0.90
+[heartbeat_publisher-3] [INFO] [1796251401.355994362] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 49"
+[heartbeat_subscriber-4] [INFO] [1796251401.356301046] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 49"
+[camera_monitor-5] [INFO] [1796251401.821922239] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=274 | +7 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251402.234075531] [red_target_detector]: kare=245 (+7/s) | durum=YOK | merkez=- | alan=- | ort_sure=9.7 ms
+[heartbeat_subscriber-4] [INFO] [1796251402.356865607] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 50"
+[heartbeat_publisher-3] [INFO] [1796251402.356959714] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 50"
+[maze_explorer-11] [INFO] [1796251402.394502639] [maze_explorer]: [EXPLORE] poz=(4.43,6.34,170) hucre=(2, 3) yon=2 nav=DRIVE v=0.00 w=0.37
+[camera_monitor-5] [INFO] [1796251402.822352308] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=282 | +8 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251403.291437809] [red_target_detector]: kare=252 (+7/s) | durum=YOK | merkez=- | alan=- | ort_sure=10.2 ms
+[heartbeat_publisher-3] [INFO] [1796251403.355833214] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 51"
+[heartbeat_subscriber-4] [INFO] [1796251403.357305940] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 51"
+[maze_explorer-11] [INFO] [1796251403.461905864] [maze_explorer]: [BLOK] hucre=(2, 3) yon=2 gercek duvar
+[maze_explorer-11] [INFO] [1796251403.463687383] [maze_explorer]: [EXPLORE] poz=(4.18,6.35,180) hucre=(2, 3) yon=2 nav=DECIDE v=0.00 w=0.00
+[maze_explorer-11] [INFO] [1796251403.515300197] [maze_explorer]: [DECIDE] hucre=(2, 3) h=2 sag=1.18 on=1.93 sol=0.44 blok=[] -> dene=2
+[camera_monitor-5] [INFO] [1796251403.821850188] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=286 | +4 mesaj/s | hedef yok
+[heartbeat_publisher-3] [INFO] [1796251404.356251244] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 52"
+[heartbeat_subscriber-4] [INFO] [1796251404.357350238] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 52"
+[red_target_detector-8] [INFO] [1796251404.377530315] [red_target_detector]: kare=256 (+4/s) | durum=YOK | merkez=- | alan=- | ort_sure=12.1 ms
+[maze_explorer-11] [INFO] [1796251404.539750881] [maze_explorer]: [EXPLORE] poz=(3.80,6.35,-178) hucre=(2, 3) yon=2 nav=DRIVE v=0.42 w=0.02
+[camera_monitor-5] [INFO] [1796251404.821749336] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=292 | +6 mesaj/s | hedef yok
+[heartbeat_publisher-3] [INFO] [1796251405.356128718] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 53"
+[heartbeat_subscriber-4] [INFO] [1796251405.357504664] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 53"
+[red_target_detector-8] [INFO] [1796251405.439596800] [red_target_detector]: kare=264 (+8/s) | durum=YOK | merkez=- | alan=- | ort_sure=10.3 ms
+[maze_explorer-11] [INFO] [1796251405.599712633] [maze_explorer]: [EXPLORE] poz=(3.38,6.33,-178) hucre=(2, 3) yon=2 nav=DRIVE v=0.42 w=0.01
+[camera_monitor-5] [INFO] [1796251405.821424209] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=299 | +7 mesaj/s | hedef yok
+[heartbeat_publisher-3] [INFO] [1796251406.355863142] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 54"
+[heartbeat_subscriber-4] [INFO] [1796251406.356015669] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 54"
+[red_target_detector-8] [INFO] [1796251406.495140175] [red_target_detector]: kare=268 (+4/s) | durum=YOK | merkez=- | alan=- | ort_sure=6.9 ms
+[maze_explorer-11] [INFO] [1796251406.656979909] [maze_explorer]: [EXPLORE] poz=(3.05,6.32,-177) hucre=(2, 3) yon=2 nav=DRIVE v=0.21 w=0.00
+[camera_monitor-5] [INFO] [1796251406.821817465] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=302 | +3 mesaj/s | hedef yok
+[heartbeat_publisher-3] [INFO] [1796251407.356601276] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 55"
+[heartbeat_subscriber-4] [INFO] [1796251407.357023978] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 55"
+[maze_explorer-11] [INFO] [1796251407.392454501] [maze_explorer]: [DECIDE] hucre=(1, 3) h=2 sag=1.24 on=0.62 sol=2.19 blok=[] -> dene=3
+[red_target_detector-8] [INFO] [1796251407.548127337] [red_target_detector]: kare=276 (+8/s) | durum=YOK | merkez=- | alan=- | ort_sure=8.6 ms
+[maze_explorer-11] [INFO] [1796251407.714692013] [maze_explorer]: [EXPLORE] poz=(2.89,6.31,-167) hucre=(1, 3) yon=3 nav=DRIVE v=0.00 w=0.90
+[camera_monitor-5] [INFO] [1796251407.821841273] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=308 | +6 mesaj/s | hedef yok
+[heartbeat_publisher-3] [INFO] [1796251408.355967377] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 56"
+[heartbeat_subscriber-4] [INFO] [1796251408.356473748] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 56"
+[red_target_detector-8] [INFO] [1796251408.610738164] [red_target_detector]: kare=281 (+5/s) | durum=YOK | merkez=- | alan=- | ort_sure=10.6 ms
+[maze_explorer-11] [INFO] [1796251408.776904405] [maze_explorer]: [EXPLORE] poz=(2.87,6.28,-117) hucre=(1, 3) yon=3 nav=DRIVE v=0.00 w=0.68
+[camera_monitor-5] [INFO] [1796251408.821437471] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=313 | +5 mesaj/s | hedef yok
+[heartbeat_publisher-3] [INFO] [1796251409.355976496] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 57"
+[heartbeat_subscriber-4] [INFO] [1796251409.357150733] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 57"
+[red_target_detector-8] [INFO] [1796251409.668224038] [red_target_detector]: kare=284 (+3/s) | durum=YOK | merkez=- | alan=- | ort_sure=7.4 ms
+[camera_monitor-5] [INFO] [1796251409.821895354] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=316 | +3 mesaj/s | hedef yok
+[maze_explorer-11] [INFO] [1796251409.828427095] [maze_explorer]: [EXPLORE] poz=(2.85,6.17,-98) hucre=(1, 3) yon=3 nav=DRIVE v=0.42 w=0.08
+[heartbeat_publisher-3] [INFO] [1796251410.355510293] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 58"
+[heartbeat_subscriber-4] [INFO] [1796251410.356289464] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 58"
+[red_target_detector-8] [INFO] [1796251410.708936742] [red_target_detector]: kare=289 (+5/s) | durum=YOK | merkez=- | alan=- | ort_sure=6.6 ms
+[camera_monitor-5] [INFO] [1796251410.821535580] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=320 | +4 mesaj/s | hedef yok
+[maze_explorer-11] [INFO] [1796251410.871726490] [maze_explorer]: [EXPLORE] poz=(2.81,5.76,-95) hucre=(1, 3) yon=3 nav=DRIVE v=0.42 w=0.01
+[heartbeat_publisher-3] [INFO] [1796251411.355482554] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 59"
+[heartbeat_subscriber-4] [INFO] [1796251411.356313351] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 59"
+[red_target_detector-8] [INFO] [1796251411.762521665] [red_target_detector]: kare=293 (+4/s) | durum=YOK | merkez=- | alan=- | ort_sure=7.1 ms
+[camera_monitor-5] [INFO] [1796251411.821635919] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=324 | +4 mesaj/s | hedef yok
+[maze_explorer-11] [INFO] [1796251411.924023535] [maze_explorer]: [EXPLORE] poz=(2.78,5.35,-95) hucre=(1, 3) yon=3 nav=DRIVE v=0.42 w=-0.00
+[heartbeat_publisher-3] [INFO] [1796251412.355580153] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 60"
+[heartbeat_subscriber-4] [INFO] [1796251412.355905475] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 60"
+[red_target_detector-8] [INFO] [1796251412.811497942] [red_target_detector]: kare=299 (+6/s) | durum=YOK | merkez=- | alan=- | ort_sure=8.5 ms
+[camera_monitor-5] [INFO] [1796251412.822289568] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=329 | +5 mesaj/s | hedef yok
+[maze_explorer-11] [INFO] [1796251412.980780077] [maze_explorer]: [EXPLORE] poz=(2.74,4.94,-95) hucre=(1, 3) yon=3 nav=DRIVE v=0.21 w=-0.01
+[heartbeat_subscriber-4] [INFO] [1796251413.356246309] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 61"
+[heartbeat_publisher-3] [INFO] [1796251413.356374821] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 61"
+[camera_monitor-5] [INFO] [1796251413.822190888] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=336 | +7 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251413.881270118] [red_target_detector]: kare=306 (+7/s) | durum=YOK | merkez=- | alan=- | ort_sure=8.3 ms
+[maze_explorer-11] [INFO] [1796251414.044752722] [maze_explorer]: [EXPLORE] poz=(2.72,4.72,-95) hucre=(1, 2) yon=3 nav=DECIDE v=0.00 w=0.00
+[maze_explorer-11] [INFO] [1796251414.092447235] [maze_explorer]: [DECIDE] hucre=(1, 2) h=3 sag=2.32 on=0.57 sol=1.13 blok=[] -> dene=2
+[heartbeat_publisher-3] [INFO] [1796251414.356149820] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 62"
+[heartbeat_subscriber-4] [INFO] [1796251414.357211495] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 62"
+[camera_monitor-5] [INFO] [1796251414.821552778] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=342 | +6 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251414.973724433] [red_target_detector]: kare=312 (+6/s) | durum=YOK | merkez=- | alan=- | ort_sure=9.9 ms
+[maze_explorer-11] [INFO] [1796251415.137140242] [maze_explorer]: [EXPLORE] poz=(2.71,4.68,-136) hucre=(1, 2) yon=2 nav=DRIVE v=0.00 w=-0.90
+[heartbeat_publisher-3] [INFO] [1796251415.355691398] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 63"
+[heartbeat_subscriber-4] [INFO] [1796251415.356758095] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 63"
+[camera_monitor-5] [INFO] [1796251415.821992214] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=347 | +5 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251416.048510612] [red_target_detector]: kare=318 (+6/s) | durum=YOK | merkez=- | alan=- | ort_sure=10.5 ms
+[maze_explorer-11] [INFO] [1796251416.219504024] [maze_explorer]: [EXPLORE] poz=(2.68,4.67,-169) hucre=(1, 2) yon=2 nav=DRIVE v=0.42 w=-0.15
+[heartbeat_publisher-3] [INFO] [1796251416.355737028] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 64"
+[heartbeat_subscriber-4] [INFO] [1796251416.356375612] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 64"
+[camera_monitor-5] [INFO] [1796251416.821849887] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=354 | +7 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251417.131936731] [red_target_detector]: kare=324 (+6/s) | durum=YOK | merkez=- | alan=- | ort_sure=11.1 ms
+[maze_explorer-11] [INFO] [1796251417.301220485] [maze_explorer]: [EXPLORE] poz=(2.29,4.62,-175) hucre=(1, 2) yon=2 nav=DRIVE v=0.42 w=0.00
+[heartbeat_publisher-3] [INFO] [1796251417.357107606] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 65"
+[heartbeat_subscriber-4] [INFO] [1796251417.361021864] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 65"
+[camera_monitor-5] [INFO] [1796251417.821808002] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=359 | +5 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251418.216341880] [red_target_detector]: kare=330 (+6/s) | durum=YOK | merkez=- | alan=- | ort_sure=11.1 ms
+[heartbeat_publisher-3] [INFO] [1796251418.355912186] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 66"
+[heartbeat_subscriber-4] [INFO] [1796251418.357303361] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 66"
+[maze_explorer-11] [INFO] [1796251418.388104768] [maze_explorer]: [EXPLORE] poz=(1.87,4.59,-175) hucre=(1, 2) yon=2 nav=DRIVE v=0.42 w=0.02
+[camera_monitor-5] [INFO] [1796251418.821506762] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=362 | +3 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251419.290166790] [red_target_detector]: kare=335 (+5/s) | durum=YOK | merkez=- | alan=- | ort_sure=10.2 ms
+[heartbeat_publisher-3] [INFO] [1796251419.355715995] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 67"
+[heartbeat_subscriber-4] [INFO] [1796251419.356253985] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 67"
+[maze_explorer-11] [INFO] [1796251419.461757707] [maze_explorer]: [EXPLORE] poz=(1.46,4.56,-174) hucre=(1, 2) yon=2 nav=DRIVE v=0.42 w=0.02
+[camera_monitor-5] [INFO] [1796251419.821814691] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=370 | +8 mesaj/s | hedef yok
+[heartbeat_publisher-3] [INFO] [1796251420.356032443] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 68"
+[heartbeat_subscriber-4] [INFO] [1796251420.356632753] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 68"
+[red_target_detector-8] [INFO] [1796251420.399619570] [red_target_detector]: kare=343 (+8/s) | durum=YOK | merkez=- | alan=- | ort_sure=10.4 ms
+[maze_explorer-11] [INFO] [1796251420.570542641] [maze_explorer]: [EXPLORE] poz=(1.18,4.53,-174) hucre=(1, 2) yon=2 nav=DRIVE v=0.21 w=0.01
+[camera_monitor-5] [INFO] [1796251420.821882256] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=375 | +5 mesaj/s | hedef yok
+[maze_explorer-11] [INFO] [1796251420.958194390] [maze_explorer]: [DECIDE] hucre=(0, 2) h=2 sag=1.13 on=0.71 sol=2.78 blok=[] -> dene=3
+[heartbeat_subscriber-4] [INFO] [1796251421.358403568] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 69"
+[heartbeat_publisher-3] [INFO] [1796251421.358870218] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 69"
+[red_target_detector-8] [INFO] [1796251421.549504574] [red_target_detector]: kare=350 (+7/s) | durum=YOK | merkez=- | alan=- | ort_sure=11.4 ms
+[maze_explorer-11] [INFO] [1796251421.726305101] [maze_explorer]: [EXPLORE] poz=(1.07,4.51,-146) hucre=(0, 2) yon=3 nav=DRIVE v=0.00 w=0.90
+[camera_monitor-5] [INFO] [1796251421.821839416] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=382 | +7 mesaj/s | hedef yok
+[heartbeat_publisher-3] [INFO] [1796251422.356815424] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 70"
+[heartbeat_subscriber-4] [INFO] [1796251422.357576868] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 70"
+[red_target_detector-8] [INFO] [1796251422.746825225] [red_target_detector]: kare=358 (+8/s) | durum=YOK | merkez=- | alan=- | ort_sure=12.6 ms
+[camera_monitor-5] [INFO] [1796251422.822757869] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=388 | +6 mesaj/s | hedef yok
+[maze_explorer-11] [INFO] [1796251422.928893538] [maze_explorer]: [EXPLORE] poz=(1.06,4.48,-104) hucre=(0, 2) yon=3 nav=DRIVE v=0.00 w=0.29
+[heartbeat_publisher-3] [INFO] [1796251423.356018471] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 71"
+[heartbeat_subscriber-4] [INFO] [1796251423.356482409] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 71"
+[camera_monitor-5] [INFO] [1796251423.822456878] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=392 | +4 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251423.923787438] [red_target_detector]: kare=362 (+4/s) | durum=YOK | merkez=- | alan=- | ort_sure=14.2 ms
+[maze_explorer-11] [INFO] [1796251424.094629227] [maze_explorer]: [EXPLORE] poz=(1.02,4.19,-96) hucre=(0, 2) yon=3 nav=DRIVE v=0.42 w=0.03
+[heartbeat_publisher-3] [INFO] [1796251424.356007960] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 72"
+[heartbeat_subscriber-4] [INFO] [1796251424.356471552] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 72"
+[camera_monitor-5] [INFO] [1796251424.821673771] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=397 | +5 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251425.002964951] [red_target_detector]: kare=366 (+4/s) | durum=YOK | merkez=- | alan=- | ort_sure=12.0 ms
+[maze_explorer-11] [INFO] [1796251425.163310133] [maze_explorer]: [EXPLORE] poz=(0.98,3.77,-95) hucre=(0, 2) yon=3 nav=DRIVE v=0.42 w=0.00
+[heartbeat_publisher-3] [INFO] [1796251425.355448876] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 73"
+[heartbeat_subscriber-4] [INFO] [1796251425.356759480] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 73"
+[camera_monitor-5] [INFO] [1796251425.821876276] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=400 | +3 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251426.100520828] [red_target_detector]: kare=371 (+5/s) | durum=YOK | merkez=- | alan=- | ort_sure=10.8 ms
+[maze_explorer-11] [INFO] [1796251426.274883096] [maze_explorer]: [EXPLORE] poz=(0.95,3.35,-94) hucre=(0, 2) yon=3 nav=DRIVE v=0.42 w=-0.01
+[heartbeat_subscriber-4] [INFO] [1796251426.356702395] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 74"
+[heartbeat_publisher-3] [INFO] [1796251426.356961142] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 74"
+[camera_monitor-5] [INFO] [1796251426.823597005] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=407 | +7 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251427.317218844] [red_target_detector]: kare=379 (+8/s) | durum=YOK | merkez=- | alan=- | ort_sure=16.4 ms
+[heartbeat_publisher-3] [INFO] [1796251427.356064275] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 75"
+[heartbeat_subscriber-4] [INFO] [1796251427.356675516] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 75"
+[maze_explorer-11] [INFO] [1796251427.486041021] [maze_explorer]: [EXPLORE] poz=(0.93,3.04,-95) hucre=(0, 2) yon=3 nav=DRIVE v=0.21 w=-0.00
+[camera_monitor-5] [INFO] [1796251427.822430157] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=413 | +6 mesaj/s | hedef yok
+[maze_explorer-11] [INFO] [1796251428.185619479] [maze_explorer]: [DECIDE] hucre=(0, 1) h=3 sag=0.60 on=0.85 sol=1.03 blok=[] -> dene=3
+[heartbeat_publisher-3] [INFO] [1796251428.356128440] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 76"
+[heartbeat_subscriber-4] [INFO] [1796251428.357602074] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 76"
+[red_target_detector-8] [INFO] [1796251428.411015840] [red_target_detector]: kare=385 (+6/s) | durum=YOK | merkez=- | alan=- | ort_sure=11.2 ms
+[maze_explorer-11] [INFO] [1796251428.577403363] [maze_explorer]: [EXPLORE] poz=(0.91,2.84,-93) hucre=(0, 1) yon=3 nav=DRIVE v=0.42 w=0.08
+[camera_monitor-5] [INFO] [1796251428.826387250] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=415 | +2 mesaj/s | hedef yok
+[heartbeat_publisher-3] [INFO] [1796251429.356162935] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 77"
+[heartbeat_subscriber-4] [INFO] [1796251429.357628614] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 77"
+[red_target_detector-8] [INFO] [1796251429.566735489] [red_target_detector]: kare=389 (+4/s) | durum=YOK | merkez=- | alan=- | ort_sure=10.3 ms
+[maze_explorer-11] [INFO] [1796251429.734278670] [maze_explorer]: [EXPLORE] poz=(0.90,2.42,-91) hucre=(0, 1) yon=3 nav=DRIVE v=0.42 w=0.02
+[camera_monitor-5] [INFO] [1796251429.821506126] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=420 | +5 mesaj/s | hedef yok
+[heartbeat_subscriber-4] [INFO] [1796251430.357069766] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 78"
+[heartbeat_publisher-3] [INFO] [1796251430.357564067] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 78"
+[red_target_detector-8] [INFO] [1796251430.653768534] [red_target_detector]: kare=395 (+6/s) | durum=YOK | merkez=- | alan=- | ort_sure=11.2 ms
+[maze_explorer-11] [INFO] [1796251430.821116127] [maze_explorer]: [EXPLORE] poz=(0.90,2.00,-90) hucre=(0, 1) yon=3 nav=DRIVE v=0.42 w=0.01
+[camera_monitor-5] [INFO] [1796251430.821673845] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=426 | +6 mesaj/s | hedef yok
+[heartbeat_publisher-3] [INFO] [1796251431.355781517] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 79"
+[heartbeat_subscriber-4] [INFO] [1796251431.356934454] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 79"
+[red_target_detector-8] [INFO] [1796251431.721196877] [red_target_detector]: kare=402 (+7/s) | durum=YOK | merkez=- | alan=- | ort_sure=9.7 ms
+[camera_monitor-5] [INFO] [1796251431.822513004] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=432 | +6 mesaj/s | hedef yok
+[maze_explorer-11] [INFO] [1796251431.877258575] [maze_explorer]: [EXPLORE] poz=(0.90,1.59,-90) hucre=(0, 1) yon=3 nav=DRIVE v=0.42 w=0.00
+[heartbeat_publisher-3] [INFO] [1796251432.356294481] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 80"
+[heartbeat_subscriber-4] [INFO] [1796251432.356854033] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 80"
+[red_target_detector-8] [INFO] [1796251432.773525616] [red_target_detector]: kare=408 (+6/s) | durum=YOK | merkez=- | alan=- | ort_sure=10.5 ms
+[camera_monitor-5] [INFO] [1796251432.822870750] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=437 | +5 mesaj/s | hedef yok
+[maze_explorer-11] [INFO] [1796251432.937304054] [maze_explorer]: [EXPLORE] poz=(0.90,1.25,-90) hucre=(0, 1) yon=3 nav=DRIVE v=0.21 w=0.00
+[heartbeat_subscriber-4] [INFO] [1796251433.356905541] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 81"
+[heartbeat_publisher-3] [INFO] [1796251433.356911852] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 81"
+[maze_explorer-11] [INFO] [1796251433.634369282] [maze_explorer]: [DECIDE] hucre=(0, 0) h=3 sag=0.60 on=0.71 sol=1.03 blok=[] -> dene=1
+[camera_monitor-5] [INFO] [1796251433.821761048] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=441 | +4 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251433.847688554] [red_target_detector]: kare=412 (+4/s) | durum=YOK | merkez=- | alan=- | ort_sure=10.7 ms
+[maze_explorer-11] [INFO] [1796251434.008381727] [maze_explorer]: [EXPLORE] poz=(0.90,1.09,-78) hucre=(0, 0) yon=1 nav=DRIVE v=0.00 w=0.90
+[heartbeat_publisher-3] [INFO] [1796251434.355795166] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 82"
+[heartbeat_subscriber-4] [INFO] [1796251434.356636730] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 82"
+[camera_monitor-5] [INFO] [1796251434.821366639] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=448 | +7 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251434.882687069] [red_target_detector]: kare=419 (+7/s) | durum=YOK | merkez=- | alan=- | ort_sure=8.1 ms
+[maze_explorer-11] [INFO] [1796251435.044085529] [maze_explorer]: [EXPLORE] poz=(0.92,1.06,-29) hucre=(0, 0) yon=1 nav=DRIVE v=0.00 w=0.90
+[heartbeat_subscriber-4] [INFO] [1796251435.356224473] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 83"
+[heartbeat_publisher-3] [INFO] [1796251435.356392298] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 83"
+[camera_monitor-5] [INFO] [1796251435.821823083] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=453 | +5 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251435.927985115] [red_target_detector]: kare=425 (+6/s) | durum=YOK | merkez=- | alan=- | ort_sure=7.8 ms
+[maze_explorer-11] [INFO] [1796251436.095217087] [maze_explorer]: [EXPLORE] poz=(0.95,1.06,23) hucre=(0, 0) yon=1 nav=DRIVE v=0.00 w=0.90
+[heartbeat_publisher-3] [INFO] [1796251436.355550100] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 84"
+[heartbeat_subscriber-4] [INFO] [1796251436.356581204] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 84"
+[camera_monitor-5] [INFO] [1796251436.821653160] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=460 | +7 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251436.993487573] [red_target_detector]: kare=431 (+6/s) | durum=YOK | merkez=- | alan=- | ort_sure=8.4 ms
+[maze_explorer-11] [INFO] [1796251437.152523692] [maze_explorer]: [EXPLORE] poz=(0.98,1.09,74) hucre=(0, 0) yon=1 nav=DRIVE v=0.00 w=0.59
+[heartbeat_publisher-3] [INFO] [1796251437.356049370] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 85"
+[heartbeat_subscriber-4] [INFO] [1796251437.356228713] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 85"
+[camera_monitor-5] [INFO] [1796251437.821386158] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=463 | +3 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251438.036628752] [red_target_detector]: kare=435 (+4/s) | durum=YOK | merkez=- | alan=- | ort_sure=7.7 ms
+[maze_explorer-11] [INFO] [1796251438.190569751] [maze_explorer]: [EXPLORE] poz=(0.98,1.24,91) hucre=(0, 0) yon=1 nav=DRIVE v=0.42 w=0.06
+[heartbeat_publisher-3] [INFO] [1796251438.355705529] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 86"
+[heartbeat_subscriber-4] [INFO] [1796251438.356411552] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 86"
+[maze_explorer-11] [INFO] [1796251438.396550592] [maze_explorer]: [BLOK] hucre=(0, 0) yon=1 gercek duvar
+[maze_explorer-11] [INFO] [1796251438.443816650] [maze_explorer]: [DECIDE] hucre=(0, 0) h=1 sag=1.06 on=0.84 sol=0.58 blok=[] -> dene=1
+[camera_monitor-5] [INFO] [1796251438.821423110] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=466 | +3 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251439.068847769] [red_target_detector]: kare=438 (+3/s) | durum=YOK | merkez=- | alan=- | ort_sure=6.4 ms
+[maze_explorer-11] [INFO] [1796251439.224512035] [maze_explorer]: [EXPLORE] poz=(0.97,1.58,93) hucre=(0, 0) yon=1 nav=DRIVE v=0.42 w=0.01
+[heartbeat_publisher-3] [INFO] [1796251439.355541272] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 87"
+[heartbeat_subscriber-4] [INFO] [1796251439.356328198] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 87"
+[camera_monitor-5] [INFO] [1796251439.821958888] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=471 | +5 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251440.101918147] [red_target_detector]: kare=443 (+5/s) | durum=YOK | merkez=- | alan=- | ort_sure=7.1 ms
+[maze_explorer-11] [INFO] [1796251440.263566386] [maze_explorer]: [EXPLORE] poz=(0.94,1.99,93) hucre=(0, 0) yon=1 nav=DRIVE v=0.42 w=-0.01
+[heartbeat_publisher-3] [INFO] [1796251440.355499045] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 88"
+[heartbeat_subscriber-4] [INFO] [1796251440.355823001] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 88"
+[camera_monitor-5] [INFO] [1796251440.821754211] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=475 | +4 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251441.155002245] [red_target_detector]: kare=447 (+4/s) | durum=YOK | merkez=- | alan=- | ort_sure=6.6 ms
+[maze_explorer-11] [INFO] [1796251441.316308042] [maze_explorer]: [EXPLORE] poz=(0.92,2.33,93) hucre=(0, 0) yon=1 nav=DRIVE v=0.21 w=-0.00
+[heartbeat_publisher-3] [INFO] [1796251441.355534359] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 89"
+[heartbeat_subscriber-4] [INFO] [1796251441.355797062] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 89"
+[camera_monitor-5] [INFO] [1796251441.821780119] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=480 | +5 mesaj/s | hedef yok
+[maze_explorer-11] [INFO] [1796251442.156139163] [maze_explorer]: [DECIDE] hucre=(0, 1) h=1 sag=1.13 on=0.84 sol=0.50 blok=[] -> dene=1
+[red_target_detector-8] [INFO] [1796251442.204057920] [red_target_detector]: kare=450 (+3/s) | durum=YOK | merkez=- | alan=- | ort_sure=9.0 ms
+[heartbeat_publisher-3] [INFO] [1796251442.355563583] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 90"
+[heartbeat_subscriber-4] [INFO] [1796251442.355863722] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 90"
+[maze_explorer-11] [INFO] [1796251442.358113766] [maze_explorer]: [EXPLORE] poz=(0.91,2.52,93) hucre=(0, 1) yon=1 nav=DRIVE v=0.42 w=-0.07
+[camera_monitor-5] [INFO] [1796251442.821917708] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=487 | +7 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251443.255758508] [red_target_detector]: kare=459 (+9/s) | durum=YOK | merkez=- | alan=- | ort_sure=8.1 ms
+[heartbeat_publisher-3] [INFO] [1796251443.355564237] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 91"
+[heartbeat_subscriber-4] [INFO] [1796251443.355861459] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 91"
+[maze_explorer-11] [INFO] [1796251443.419702560] [maze_explorer]: [EXPLORE] poz=(0.90,2.92,91) hucre=(0, 1) yon=1 nav=DRIVE v=0.42 w=-0.02
+[camera_monitor-5] [INFO] [1796251443.821478226] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=494 | +7 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251444.311672390] [red_target_detector]: kare=463 (+4/s) | durum=YOK | merkez=- | alan=- | ort_sure=8.8 ms
+[heartbeat_publisher-3] [INFO] [1796251444.356541739] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 92"
+[heartbeat_subscriber-4] [INFO] [1796251444.356798760] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 92"
+[maze_explorer-11] [INFO] [1796251444.475398690] [maze_explorer]: [EXPLORE] poz=(0.90,3.34,90) hucre=(0, 1) yon=1 nav=DRIVE v=0.42 w=-0.01
+[camera_monitor-5] [INFO] [1796251444.821790387] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=498 | +4 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251445.346564480] [red_target_detector]: kare=468 (+5/s) | durum=YOK | merkez=- | alan=- | ort_sure=9.4 ms
+[heartbeat_publisher-3] [INFO] [1796251445.355869080] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 93"
+[heartbeat_subscriber-4] [INFO] [1796251445.356675516] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 93"
+[maze_explorer-11] [INFO] [1796251445.500453658] [maze_explorer]: [EXPLORE] poz=(0.90,3.75,90) hucre=(0, 1) yon=1 nav=DRIVE v=0.42 w=-0.00
+[camera_monitor-5] [INFO] [1796251445.821655535] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=503 | +5 mesaj/s | hedef yok
+[heartbeat_publisher-3] [INFO] [1796251446.355577787] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 94"
+[heartbeat_subscriber-4] [INFO] [1796251446.356559093] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 94"
+[red_target_detector-8] [INFO] [1796251446.382436612] [red_target_detector]: kare=473 (+5/s) | durum=YOK | merkez=- | alan=- | ort_sure=7.2 ms
+[maze_explorer-11] [INFO] [1796251446.547690432] [maze_explorer]: [EXPLORE] poz=(0.90,4.11,90) hucre=(0, 1) yon=1 nav=DRIVE v=0.21 w=0.00
+[camera_monitor-5] [INFO] [1796251446.821369548] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=507 | +4 mesaj/s | hedef yok
+[heartbeat_subscriber-4] [INFO] [1796251447.357496677] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 95"
+[heartbeat_publisher-3] [INFO] [1796251447.359178681] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 95"
+[red_target_detector-8] [INFO] [1796251447.452331354] [red_target_detector]: kare=479 (+6/s) | durum=YOK | merkez=- | alan=- | ort_sure=9.3 ms
+[maze_explorer-11] [INFO] [1796251447.452575562] [maze_explorer]: [DECIDE] hucre=(0, 2) h=1 sag=2.77 on=0.84 sol=0.49 blok=[] -> dene=0
+[maze_explorer-11] [INFO] [1796251447.609959206] [maze_explorer]: [EXPLORE] poz=(0.90,4.31,87) hucre=(0, 2) yon=0 nav=DRIVE v=0.00 w=-0.90
+[camera_monitor-5] [INFO] [1796251447.822807516] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=514 | +7 mesaj/s | hedef yok
+[heartbeat_publisher-3] [INFO] [1796251448.355947532] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 96"
+[heartbeat_subscriber-4] [INFO] [1796251448.356321285] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 96"
+[red_target_detector-8] [INFO] [1796251448.531469687] [red_target_detector]: kare=485 (+6/s) | durum=YOK | merkez=- | alan=- | ort_sure=10.1 ms
+[maze_explorer-11] [INFO] [1796251448.693897922] [maze_explorer]: [EXPLORE] poz=(0.92,4.33,39) hucre=(0, 2) yon=0 nav=DRIVE v=0.00 w=-0.90
+[camera_monitor-5] [INFO] [1796251448.822338475] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=518 | +4 mesaj/s | hedef yok
+[heartbeat_publisher-3] [INFO] [1796251449.355674691] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 97"
+[heartbeat_subscriber-4] [INFO] [1796251449.356211380] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 97"
+[red_target_detector-8] [INFO] [1796251449.624043376] [red_target_detector]: kare=487 (+2/s) | durum=YOK | merkez=- | alan=- | ort_sure=11.5 ms
+[maze_explorer-11] [INFO] [1796251449.792092400] [maze_explorer]: [EXPLORE] poz=(0.96,4.34,9) hucre=(0, 2) yon=0 nav=DRIVE v=0.42 w=-0.12
+[camera_monitor-5] [INFO] [1796251449.822175068] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=522 | +4 mesaj/s | hedef yok
+[heartbeat_publisher-3] [INFO] [1796251450.356071579] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 98"
+[heartbeat_subscriber-4] [INFO] [1796251450.357180497] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 98"
+[red_target_detector-8] [INFO] [1796251450.746135054] [red_target_detector]: kare=491 (+4/s) | durum=YOK | merkez=- | alan=- | ort_sure=10.3 ms
+[camera_monitor-5] [INFO] [1796251450.822110023] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=527 | +5 mesaj/s | hedef yok
+[maze_explorer-11] [INFO] [1796251450.906230599] [maze_explorer]: [EXPLORE] poz=(1.37,4.39,5) hucre=(0, 2) yon=0 nav=DRIVE v=0.42 w=0.01
+[heartbeat_publisher-3] [INFO] [1796251451.355952063] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 99"
+[heartbeat_subscriber-4] [INFO] [1796251451.356443097] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 99"
+[camera_monitor-5] [INFO] [1796251451.821825812] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=533 | +6 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251451.828020296] [red_target_detector]: kare=498 (+7/s) | durum=YOK | merkez=- | alan=- | ort_sure=9.2 ms
+[maze_explorer-11] [INFO] [1796251451.988273174] [maze_explorer]: [EXPLORE] poz=(1.78,4.41,5) hucre=(0, 2) yon=0 nav=DRIVE v=0.42 w=0.02
+[heartbeat_publisher-3] [INFO] [1796251452.357151950] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 100"
+[heartbeat_subscriber-4] [INFO] [1796251452.358548327] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 100"
+[camera_monitor-5] [INFO] [1796251452.822476165] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=541 | +8 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251452.897098333] [red_target_detector]: kare=506 (+8/s) | durum=YOK | merkez=- | alan=- | ort_sure=9.5 ms
+[maze_explorer-11] [INFO] [1796251453.061256823] [maze_explorer]: [EXPLORE] poz=(2.20,4.45,5) hucre=(0, 2) yon=0 nav=DRIVE v=0.42 w=0.01
+[heartbeat_subscriber-4] [INFO] [1796251453.356638993] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 101"
+[heartbeat_publisher-3] [INFO] [1796251453.356790968] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 101"
+[camera_monitor-5] [INFO] [1796251453.821406937] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=547 | +6 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251454.058269817] [red_target_detector]: kare=513 (+7/s) | durum=YOK | merkez=- | alan=- | ort_sure=13.1 ms
+[maze_explorer-11] [INFO] [1796251454.258917197] [maze_explorer]: [EXPLORE] poz=(2.43,4.47,6) hucre=(0, 2) yon=0 nav=DRIVE v=0.21 w=0.01
+[heartbeat_subscriber-4] [INFO] [1796251454.360272798] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 102"
+[heartbeat_publisher-3] [INFO] [1796251454.360315034] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 102"
+[maze_explorer-11] [INFO] [1796251454.547797533] [maze_explorer]: [DECIDE] hucre=(1, 2) h=0 sag=0.50 on=0.84 sol=2.78 blok=[] -> dene=1
+[camera_monitor-5] [INFO] [1796251454.822088475] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=551 | +4 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251455.187294973] [red_target_detector]: kare=515 (+2/s) | durum=YOK | merkez=- | alan=- | ort_sure=8.7 ms
+[maze_explorer-11] [INFO] [1796251455.348551520] [maze_explorer]: [EXPLORE] poz=(2.51,4.49,38) hucre=(1, 2) yon=1 nav=DRIVE v=0.00 w=0.90
+[heartbeat_publisher-3] [INFO] [1796251455.355796063] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 103"
+[heartbeat_subscriber-4] [INFO] [1796251455.357083905] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 103"
+[camera_monitor-5] [INFO] [1796251455.822188409] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=556 | +5 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251456.241773024] [red_target_detector]: kare=522 (+7/s) | durum=YOK | merkez=- | alan=- | ort_sure=9.3 ms
+[heartbeat_publisher-3] [INFO] [1796251456.360972140] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 104"
+[heartbeat_subscriber-4] [INFO] [1796251456.361681119] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 104"
+[maze_explorer-11] [INFO] [1796251456.405766723] [maze_explorer]: [EXPLORE] poz=(2.52,4.52,77) hucre=(1, 2) yon=1 nav=DRIVE v=0.00 w=0.23
+[camera_monitor-5] [INFO] [1796251456.822479812] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=562 | +6 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251457.342163025] [red_target_detector]: kare=530 (+8/s) | durum=YOK | merkez=- | alan=- | ort_sure=12.2 ms
+[heartbeat_publisher-3] [INFO] [1796251457.358342326] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 105"
+[heartbeat_subscriber-4] [INFO] [1796251457.360009007] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 105"
+[maze_explorer-11] [INFO] [1796251457.524133491] [maze_explorer]: [EXPLORE] poz=(2.57,4.84,84) hucre=(1, 2) yon=1 nav=DRIVE v=0.42 w=0.02
+[camera_monitor-5] [INFO] [1796251457.821566964] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=570 | +8 mesaj/s | hedef yok
+[heartbeat_publisher-3] [INFO] [1796251458.355765708] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 106"
+[heartbeat_subscriber-4] [INFO] [1796251458.356111504] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 106"
+[red_target_detector-8] [INFO] [1796251458.419059406] [red_target_detector]: kare=537 (+7/s) | durum=YOK | merkez=- | alan=- | ort_sure=10.6 ms
+[maze_explorer-11] [INFO] [1796251458.594322333] [maze_explorer]: [EXPLORE] poz=(2.60,5.25,85) hucre=(1, 2) yon=1 nav=DRIVE v=0.42 w=-0.01
+[camera_monitor-5] [INFO] [1796251458.821548030] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=576 | +6 mesaj/s | hedef yok
+[heartbeat_publisher-3] [INFO] [1796251459.355669486] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 107"
+[heartbeat_subscriber-4] [INFO] [1796251459.356277885] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 107"
+[red_target_detector-8] [INFO] [1796251459.503608427] [red_target_detector]: kare=542 (+5/s) | durum=YOK | merkez=- | alan=- | ort_sure=11.6 ms
+[maze_explorer-11] [INFO] [1796251459.670835684] [maze_explorer]: [EXPLORE] poz=(2.64,5.66,85) hucre=(1, 2) yon=1 nav=DRIVE v=0.42 w=-0.01
+[camera_monitor-5] [INFO] [1796251459.821640730] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=579 | +3 mesaj/s | hedef yok
+[heartbeat_publisher-3] [INFO] [1796251460.356715164] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 108"
+[heartbeat_subscriber-4] [INFO] [1796251460.356911548] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 108"
+[red_target_detector-8] [INFO] [1796251460.558585431] [red_target_detector]: kare=548 (+6/s) | durum=YOK | merkez=- | alan=- | ort_sure=10.1 ms
+[maze_explorer-11] [INFO] [1796251460.721807649] [maze_explorer]: [EXPLORE] poz=(2.67,5.97,85) hucre=(1, 2) yon=1 nav=DRIVE v=0.21 w=-0.00
+[camera_monitor-5] [INFO] [1796251460.822059209] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=587 | +8 mesaj/s | hedef yok
+[maze_explorer-11] [INFO] [1796251461.355253131] [maze_explorer]: [DECIDE] hucre=(1, 3) h=1 sag=1.99 on=0.85 sol=0.44 blok=[] -> dene=0
+[heartbeat_publisher-3] [INFO] [1796251461.356528412] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 109"
+[heartbeat_subscriber-4] [INFO] [1796251461.356703541] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 109"
+[red_target_detector-8] [INFO] [1796251461.618352887] [red_target_detector]: kare=552 (+4/s) | durum=YOK | merkez=- | alan=- | ort_sure=8.5 ms
+[maze_explorer-11] [INFO] [1796251461.776081581] [maze_explorer]: [EXPLORE] poz=(2.68,6.12,70) hucre=(1, 3) yon=0 nav=DRIVE v=0.00 w=-0.90
+[camera_monitor-5] [INFO] [1796251461.821278859] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=592 | +5 mesaj/s | hedef yok
+[heartbeat_publisher-3] [INFO] [1796251462.355803429] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 110"
+[heartbeat_subscriber-4] [INFO] [1796251462.357509261] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 110"
+[red_target_detector-8] [INFO] [1796251462.721373525] [red_target_detector]: kare=561 (+9/s) | durum=YOK | merkez=- | alan=- | ort_sure=10.1 ms
+[camera_monitor-5] [INFO] [1796251462.821805778] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=599 | +7 mesaj/s | hedef yok
+[maze_explorer-11] [INFO] [1796251462.878613304] [maze_explorer]: [EXPLORE] poz=(2.71,6.14,23) hucre=(1, 3) yon=0 nav=DRIVE v=0.00 w=-0.55
+[heartbeat_publisher-3] [INFO] [1796251463.356119836] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 111"
+[heartbeat_subscriber-4] [INFO] [1796251463.356181670] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 111"
+[camera_monitor-5] [INFO] [1796251463.823915517] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=604 | +5 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251463.836678746] [red_target_detector]: kare=566 (+5/s) | durum=YOK | merkez=- | alan=- | ort_sure=15.2 ms
+[maze_explorer-11] [INFO] [1796251463.996807294] [maze_explorer]: [EXPLORE] poz=(2.88,6.16,7) hucre=(1, 3) yon=0 nav=DRIVE v=0.42 w=-0.05
+[heartbeat_publisher-3] [INFO] [1796251464.355692549] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 112"
+[heartbeat_subscriber-4] [INFO] [1796251464.356075963] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 112"
+[camera_monitor-5] [INFO] [1796251464.821746629] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=611 | +7 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251464.896413747] [red_target_detector]: kare=573 (+7/s) | durum=YOK | merkez=- | alan=- | ort_sure=7.9 ms
+[maze_explorer-11] [INFO] [1796251465.057222592] [maze_explorer]: [EXPLORE] poz=(3.30,6.19,4) hucre=(1, 3) yon=0 nav=DRIVE v=0.42 w=0.02
+[heartbeat_publisher-3] [INFO] [1796251465.357208227] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 113"
+[heartbeat_subscriber-4] [INFO] [1796251465.357365086] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 113"
+[camera_monitor-5] [INFO] [1796251465.821396855] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=618 | +7 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251466.052730907] [red_target_detector]: kare=580 (+7/s) | durum=YOK | merkez=- | alan=- | ort_sure=11.8 ms
+[maze_explorer-11] [INFO] [1796251466.239480794] [maze_explorer]: [EXPLORE] poz=(3.71,6.22,5) hucre=(1, 3) yon=0 nav=DRIVE v=0.42 w=0.02
+[heartbeat_publisher-3] [INFO] [1796251466.357125752] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 114"
+[heartbeat_subscriber-4] [INFO] [1796251466.358017795] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 114"
+[camera_monitor-5] [INFO] [1796251466.821436724] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=623 | +5 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251467.141780201] [red_target_detector]: kare=587 (+7/s) | durum=YOK | merkez=- | alan=- | ort_sure=11.1 ms
+[maze_explorer-11] [INFO] [1796251467.311007336] [maze_explorer]: [EXPLORE] poz=(4.09,6.26,6) hucre=(1, 3) yon=0 nav=DRIVE v=0.21 w=0.01
+[heartbeat_publisher-3] [INFO] [1796251467.355930751] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 115"
+[heartbeat_subscriber-4] [INFO] [1796251467.356567934] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 115"
+[camera_monitor-5] [INFO] [1796251467.822592754] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=627 | +4 mesaj/s | hedef yok
+[red_target_detector-8] [INFO] [1796251468.239734251] [red_target_detector]: kare=591 (+4/s) | durum=YOK | merkez=- | alan=- | ort_sure=10.4 ms
+[heartbeat_publisher-3] [INFO] [1796251468.356128103] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 116"
+[heartbeat_subscriber-4] [INFO] [1796251468.356527760] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 116"
+[maze_explorer-11] [INFO] [1796251468.359699204] [maze_explorer]: [DECIDE] hucre=(2, 3) h=0 sag=0.41 on=0.85 sol=1.24 blok=[] -> dene=0
+[maze_explorer-11] [INFO] [1796251468.426065042] [maze_explorer]: [EXPLORE] poz=(4.30,6.28,6) hucre=(2, 3) yon=0 nav=DRIVE v=0.42 w=-0.15
+[camera_monitor-5] [INFO] [1796251468.822492394] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=630 | +3 mesaj/s | hedef yok
+[heartbeat_publisher-3] [INFO] [1796251469.355892091] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 117"
+[heartbeat_subscriber-4] [INFO] [1796251469.357223360] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 117"
+[red_target_detector-8] [INFO] [1796251469.386488809] [red_target_detector]: kare=595 (+4/s) | durum=YOK | merkez=- | alan=- | ort_sure=13.6 ms
+[maze_explorer-11] [INFO] [1796251469.561794731] [maze_explorer]: [EXPLORE] poz=(4.65,6.30,6) hucre=(2, 3) yon=0 nav=DRIVE v=0.42 w=-0.15
+[mission_evaluator-12] [WARN] [1796251469.599768455] [mission_evaluator]: CARPISMA #3 (sim t=106.2, engel=distractor_blue::link::collision)
+[camera_monitor-5] [INFO] [1796251469.822379998] [camera_monitor]: genislik=640 yukseklik=480 encoding=rgb8 toplam=636 | +6 mesaj/s | hedef yok
+[heartbeat_publisher-3] [INFO] [1796251470.356493258] [heartbeat_publisher]: Yayinlanan Mesaj: "Muhammed Said Eruslu - 118"
+[heartbeat_subscriber-4] [INFO] [1796251470.357589397] [heartbeat_subscriber]: Alinan Mesaj: "Muhammed Said Eruslu - 118"
+[red_target_detector-8] [INFO] [1796251470.503538238] [red_target_detector]: kare=602 (+7/s) | durum=YOK | merkez=- | alan=- | ort_sure=11.9 ms
+[ERROR] [state_estimator-10]: process has died [pid 9368, exit code -1, cmd '/home/saide/ros2_ws/install/up_week3/lib/up_week3/state_estimator --ros-args --params-file /home/saide/ros2_ws/install/up_week3/share/up_week3/config/estimator.yaml --params-file /tmp/launch_params_2ha_irp9'].
+[ERROR] [parameter_bridge-7]: process has died [pid 9362, exit code -1, cmd '/opt/ros/humble/lib/ros_gz_bridge/parameter_bridge /scan@sensor_msgs/msg/LaserScan[ignition.msgs.LaserScan /mag@sensor_msgs/msg/MagneticField[ignition.msgs.Magnetometer /auv/ground_truth@nav_msgs/msg/Odometry[ignition.msgs.Odometry /auv/cmd_vel@geometry_msgs/msg/Twist]ignition.msgs.Twist /auv/contacts@ros_gz_interfaces/msg/Contacts[ignition.msgs.Contacts /clock@rosgraph_msgs/msg/Clock[ignition.msgs.Clock --ros-args -r __node:=week3_bridge --params-file /tmp/launch_params_euw4xvdr'].
+[ERROR] [sensor_sim-9]: process has died [pid 9366, exit code -1, cmd '/home/saide/ros2_ws/install/up_week3/lib/up_week3/sensor_sim --ros-args --params-file /home/saide/ros2_ws/install/up_week3/share/up_week3/config/sensors.yaml --params-file /tmp/launch_params_gzelf42i'].
+[ERROR] [parameter_bridge-2]: process has died [pid 9162, exit code -1, cmd '/opt/ros/humble/lib/ros_gz_bridge/parameter_bridge /camera/image_raw@sensor_msgs/msg/Image[ignition.msgs.Image /imu/data@sensor_msgs/msg/Imu[ignition.msgs.IMU /ocean_current@geometry_msgs/msg/Vector3]ignition.msgs.Vector3d --ros-args'].
+[ERROR] [heartbeat_subscriber-4]: process has died [pid 9166, exit code -1, cmd '/home/saide/ros2_ws/install/up_week1/lib/up_week1/heartbeat_subscriber --ros-args'].
+[ERROR] [heartbeat_publisher-3]: process has died [pid 9164, exit code -1, cmd '/home/saide/ros2_ws/install/up_week1/lib/up_week1/heartbeat_publisher --ros-args'].
+[ERROR] [red_target_detector-8]: process has died [pid 9364, exit code -1, cmd '/home/saide/ros2_ws/install/up_week2/lib/up_week2/red_target_detector --ros-args --params-file /home/saide/ros2_ws/install/up_week2/share/up_week2/config/detector.yaml --params-file /tmp/launch_params_vh9zbgyi'].
+[ERROR] [maze_explorer-11]: process has died [pid 9370, exit code -1, cmd '/home/saide/ros2_ws/install/up_week3/lib/up_week3/maze_explorer --ros-args --params-file /home/saide/ros2_ws/install/up_week3/share/up_week3/config/controller.yaml --params-file /tmp/launch_params_4mb87_nd'].
+[ERROR] [camera_monitor-5]: process has died [pid 9168, exit code -1, cmd '/home/saide/ros2_ws/install/up_week1/lib/up_week1/camera_monitor --ros-args'].
+[ERROR] [mission_evaluator-12]: process has died [pid 9372, exit code -1, cmd '/home/saide/ros2_ws/install/up_week3/lib/up_week3/mission_evaluator --ros-args --params-file /tmp/launch_params_zowevsat --params-file /tmp/launch_params_q0p5yqij'].

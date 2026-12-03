@@ -24,7 +24,7 @@ Kaynak: `Under_Pressure_Hafta_3.pdf`, 4 sayfa. Bu tablo belge isterlerini kod, g
 | 5 s hız kaynağı kesintisinde konum hatası değişimi | `dvl_kesinti.{md,csv,png}`: EKF 0,191→0,248→0,190 m | Doğrulandı; ayrı kesintili keşif stresinde duvar teması riski görüldü |
 | Dört gerçek ekran görüntüsü | `maze_a_gazebo.png`, `maze_b_gazebo.png`, `kamera_tespit.png`, `rviz_gercek.png` | Doğrulandı; plan/çizim yerine gerçek Gazebo ve RViz yakalaması |
 | Kaynak, bağımlılıklar, README, rapor ve AI açıklaması | Bu depo, `prerequisites/`, `README.md`, üç sayfalık `RAPOR.pdf`, kaynaklar | Doğrulandı; PDF sayfaları görsel denetlendi |
-| GitHub erişimi ve teslim commit/etiketi | `https://github.com/Muhammed-Said-Eruslu/Under_Pressure_Hafta_3.pdf`, `teslim-hafta3-final` etiketi | Push sonrası uzak `main` ve etiket doğrulanacak |
+| GitHub erişimi ve teslim commit/etiketi | `https://github.com/Muhammed-Said-Eruslu/Under_Pressure_Hafta_3.pdf`, `teslim-hafta3-final` etiketi | Açık depo, uzak `main` ve teslim etiketi doğrulandı |
 | Adayın kendi sesiyle 6–10 dk demo, kesintisiz tam koşu | `docs/VIDEO_SENARYO.md` yalnız çekim akışıdır | **Eksik; adayın kaydetmesi gerekir** |
 | İlandan itibaren 7 gün ve bireysel çalışma; görüşmede kodu açıklama/değiştirme | İlan tarihi ve görüşme henüz sağlanmadı | Dış bağlam gerektirir, doğrulanamaz |
 

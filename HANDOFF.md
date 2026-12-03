@@ -20,6 +20,8 @@ kullan; `bash -lc` ortam yolunu bozuyor. Her terminalde önce
 - Gerçek Gazebo A/B, hedef kamera ve RViz görüntüleri `docs/img/` içinde.
   Turuncu çeldirici karesi ve `target_detected=false` kanıtı da oradadır.
 - `RAPOR.pdf` üç sayfadır; PDF sayfaları görsel kontrol edildi.
+- GitHub `main` ve `teslim-hafta3-final` etiketi açık depoya gönderildi:
+  `https://github.com/Muhammed-Said-Eruslu/Under_Pressure_Hafta_3.pdf`.
 - `pytest.ini` ayrı paketlerin `prerequisites/` kaynak kopyalarını Week3 test
   toplamasından çıkarır. Week1/2 kaynakları bu depoda bağımsız paket olarak bulunur.
 

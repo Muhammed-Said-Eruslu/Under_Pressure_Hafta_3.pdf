@@ -1,0 +1,15 @@
+# red_target_detector parametreleri (los aydinlatma, lighting:=dim).
+# Kod ayni; yalnizca parlaklik (V) alt siniri degisir. Losta hedefin
+# karanlik yuzu V = 48'e iner (normalde 97), normal dosyadaki V >= 50 bu
+# yuzu kaybeder. Esik yine en karanlik yuzun yaklasik yarisi: 25.
+# H ve S isiktan etkilenmedigi icin (olculdu: H = 0, S = 255) ayni kaldi.
+red_target_detector:
+  ros__parameters:
+    hsv_lower: [170, 120, 25]
+    hsv_upper: [8, 255, 255]
+    min_area: 150
+    morph_kernel: 5
+    confirm_frames: 2
+    lost_frames: 2
+    stream_timeout: 1.0
+    publish_debug: true

@@ -68,7 +68,7 @@ class MissionEvaluator(Node):
         self._raw = []        # (t, x, y)
         self._last_filt = None
         self._last_raw = None
-        self._err_series = []  # (t, e_filt, e_raw)
+        self._err_series = []  # (t, e_filt, e_raw, filt_x, filt_y, raw_x, raw_y)
         self._collisions = 0
         self._last_contact_t = -10.0
         self._path_len = 0.0
@@ -124,11 +124,13 @@ class MissionEvaluator(Node):
             e_f = math.hypot(x - self._last_filt[0], y - self._last_filt[1])
         if self._last_raw is not None:
             e_r = math.hypot(x - self._last_raw[0], y - self._last_raw[1])
-        self._err_series.append((t, e_f, e_r))
+        fx, fy = self._last_filt[:2] if self._last_filt is not None else (float('nan'),) * 2
+        rx, ry = self._last_raw if self._last_raw is not None else (float('nan'),) * 2
+        self._err_series.append((t, e_f, e_r, fx, fy, rx, ry))
 
     def _on_filt(self, msg):
         """Fuzyon kestirimini sakla."""
-        if self._t0 is None:
+        if self._done or self._t0 is None:
             return
         t = self._now() - self._t0
         p = (msg.pose.pose.position.x, msg.pose.pose.position.y,
@@ -138,7 +140,7 @@ class MissionEvaluator(Node):
 
     def _on_raw(self, msg):
         """Ham odometri kestirimini sakla."""
-        if self._t0 is None:
+        if self._done or self._t0 is None:
             return
         t = self._now() - self._t0
         p = (msg.pose.pose.position.x, msg.pose.pose.position.y)
@@ -180,7 +182,8 @@ class MissionEvaluator(Node):
 
     def _on_offset(self, msg):
         """Goruntuye gore normalize yatay merkez hatasini izle."""
-        self._last_offset = msg.point.x
+        if not self._done:
+            self._last_offset = msg.point.x
 
     def _surface_distance(self):
         """Kamera ile hedef kutusunun en yakin yuzeyi arasindaki mesafe."""
@@ -282,11 +285,13 @@ class MissionEvaluator(Node):
         """Zaman serisini CSV yaz."""
         path = os.path.join(self._out, f'eval_{self._label}.csv')
         with open(path, 'w') as f:
-            f.write('t,truth_x,truth_y,truth_yaw,err_filtered,err_raw\n')
-            emap = {round(e[0], 2): (e[1], e[2]) for e in self._err_series}
+            f.write('t,truth_x,truth_y,truth_yaw,err_filtered,err_raw,'
+                    'filtered_x,filtered_y,raw_x,raw_y\n')
+            emap = {round(e[0], 2): e[1:] for e in self._err_series}
             for t, x, y, yaw in self._truth:
-                ef, er = emap.get(round(t, 2), (float('nan'), float('nan')))
-                f.write(f'{t:.3f},{x:.4f},{y:.4f},{yaw:.4f},{ef:.4f},{er:.4f}\n')
+                vals = emap.get(round(t, 2), (float('nan'),) * 6)
+                fields = ','.join(f'{v:.4f}' for v in vals)
+                f.write(f'{t:.3f},{x:.4f},{y:.4f},{yaw:.4f},{fields}\n')
 
     def _plot_traj(self):
         """Gercek yol + ham + fuzyon ustten gorunus."""

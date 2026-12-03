@@ -25,7 +25,7 @@ echo "KOSU basladi: maze=$MAZE lighting=$LIGHT label=$LABEL (max ${MAXW}s)"
 DONE=0
 for i in $(seq 1 $((MAXW/10))); do
   sleep 10
-  if grep -q "GOREV TAMAM\|DEGERLENDIRME" "$LOG" 2>/dev/null; then
+  if grep -q "DEGERLENDIRME" "$LOG" 2>/dev/null; then
     DONE=1; break
   fi
 done
@@ -39,7 +39,13 @@ echo "=== son explorer durumu ==="
 grep -E "\[EXPLORE\]|\[APPROACH\]" "$LOG" | tail -3
 kill $LP 2>/dev/null; sleep 2
 pkill -9 -f "[i]gn gazebo"; pkill -9 -f "[p]arameter_bridge"; pkill -9 -f "[m]aze_expl"
+pkill -9 -f "[m]ission_evaluator"; pkill -9 -f "[t]ruth_path"
 pkill -9 -f "[s]tate_est"; pkill -9 -f "[s]ensor_sim"; pkill -9 -f "[r]ed_target"
 pkill -9 -f "[c]amera_monitor"; pkill -9 -f "[h]eartbeat"; pkill -9 -f "[r]os2 launch"
 echo "KOSU BITTI (done=$DONE)"
+if [[ -f ~/eval_results/eval_${LABEL}.md ]]; then
+  grep 'Gorev basarisi' ~/eval_results/eval_${LABEL}.md
+else
+  echo 'Degerlendirme raporu uretilmedi'
+fi
 ls -la ~/eval_results/eval_${LABEL}.* 2>/dev/null

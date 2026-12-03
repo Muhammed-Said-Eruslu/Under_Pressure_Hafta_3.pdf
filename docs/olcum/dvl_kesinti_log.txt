@@ -1,0 +1,4 @@
+[sensor_sim-9] [WARN] [1796303106.932552957] [sensor_sim]: DVL kesintisi basladi (sim t=35.0s, 5s)
+[state_estimator-10] [WARN] [1796303109.212761477] [state_estimator]: DVL 2s+ veri yok; kalan sensorlerle devam
+[sensor_sim-9] [INFO] [1796303112.675946905] [sensor_sim]: DVL yayini yeniden basladi
+[state_estimator-10] [INFO] [1796303112.708949647] [state_estimator]: DVL verisi geri geldi

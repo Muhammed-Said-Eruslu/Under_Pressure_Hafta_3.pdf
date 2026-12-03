@@ -9,7 +9,8 @@ Baslatilanlar:
   - up_week1/week1.launch.py (DAHIL EDILIR): Gazebo (maze dunyasi), kamera/IMU
     koprusu, heartbeat_publisher, heartbeat_subscriber, camera_monitor
   - auv araci (ros_gz_sim create ile spawn; baslangic pozu launch argumani)
-  - ek kopru: /scan, /auv/cmd_vel, /auv/ground_truth, /auv/contacts, /clock
+  - ek kopru: /scan, /auv/cmd_vel, /auv/velocity_sensor_source, /auv/ground_truth,
+    /auv/contacts, /clock
   - up_week2/red_target_detector (onceki paketten calistirilir)
   - up_week3: sensor_sim, state_estimator, maze_explorer, (mission_evaluator)
 
@@ -132,6 +133,7 @@ def launch_setup(context):
             '/scan@sensor_msgs/msg/LaserScan[ignition.msgs.LaserScan',
             '/mag@sensor_msgs/msg/MagneticField[ignition.msgs.Magnetometer',
             '/auv/ground_truth@nav_msgs/msg/Odometry[ignition.msgs.Odometry',
+            '/auv/velocity_sensor_source@nav_msgs/msg/Odometry[ignition.msgs.Odometry',
             '/auv/cmd_vel@geometry_msgs/msg/Twist]ignition.msgs.Twist',
             '/auv/contacts@ros_gz_interfaces/msg/Contacts[ignition.msgs.Contacts',
             '/clock@rosgraph_msgs/msg/Clock[ignition.msgs.Clock',
@@ -169,6 +171,10 @@ def launch_setup(context):
         condition=IfCondition(LaunchConfiguration('rviz')),
         arguments=['-d', os.path.join(share, 'config', 'week3.rviz')],
         parameters=[sim_time])
+    truth_path = Node(
+        package='up_week3', executable='truth_path', output='screen',
+        condition=IfCondition(LaunchConfiguration('rviz')),
+        parameters=[sim_time])
 
     return [
         LogInfo(msg=f'[week3] maze={maze} lighting={lighting} '
@@ -178,7 +184,7 @@ def launch_setup(context):
         TimerAction(period=4.0, actions=[spawn]),
         TimerAction(period=7.0, actions=[
             extra_bridge, detector, sensor_sim, estimator, explorer,
-            evaluator, rviz]),
+            evaluator, truth_path, rviz]),
     ]
 
 

@@ -1,0 +1,23 @@
+# Kirmizi hedefin yolu (target_mover ve detection_evaluator okur).
+# Konumlar dunya cercevesinde metre, sureler saniye (simulasyon zamani).
+# Her nokta: hedef bir onceki noktadan buraya 'move' saniyede dogrusal gider,
+# sonra 'hold' saniye bekler. Yol bitince basa doner (son nokta = ilk nokta).
+#
+# Kamera (0, -3, 1.5)'te +y'ye bakiyor, yatay FOV 60 derece.
+# y = 3 dogrusunda kadraj yaklasik x in [-3.4, 3.4]; duvar (occluder_wall)
+# x in [-0.5, 0.5], y = 2'de. Hedef kenari 0.6 m, hizi ~0.4 m/s.
+#
+# Asamalar (ister -> nokta):
+#   gorus alaninda sabit >= 5 s      -> sabit_bekle (6 s)
+#   gorus alaninda >= 1 m hareket    -> sabit_bekle -> duvar_arkasi (2 m)
+#   engelin arkasinda kapanma        -> duvar_arkasi (once kismen, sonra tamamen; 3 s bekler)
+#   gorus alanindan cikma >= 3 s     -> kadraj_disi (x = 4.5, 4 s bekler + giris/cikis)
+#   yeniden girme                    -> yeniden_gir (kameraya yaklasir, y = 2.5)
+#   tekrar duvarin arkasindan gecip baslangica donus -> baslangic
+loop: true
+waypoints:
+  - {name: sabit_bekle,  xyz: [-2.0, 3.0, 1.4], move: 0.0,  hold: 6.0}
+  - {name: duvar_arkasi, xyz: [0.0, 3.0, 1.4],  move: 5.0,  hold: 3.0}
+  - {name: kadraj_disi,  xyz: [4.5, 3.0, 1.4],  move: 11.0, hold: 4.0}
+  - {name: yeniden_gir,  xyz: [1.5, 2.5, 1.4],  move: 7.5,  hold: 2.0}
+  - {name: baslangic,    xyz: [-2.0, 3.0, 1.4], move: 8.75, hold: 0.0}

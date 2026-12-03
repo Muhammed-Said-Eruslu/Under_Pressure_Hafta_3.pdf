@@ -33,6 +33,7 @@ setup(
             'state_estimator = up_week3.state_estimator:main',
             'maze_explorer = up_week3.maze_explorer:main',
             'mission_evaluator = up_week3.mission_evaluator:main',
+            'truth_path = up_week3.truth_path:main',
         ],
     },
 )

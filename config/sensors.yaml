@@ -1,5 +1,5 @@
 # DVL (hiz) sensor simulasyonu parametreleri (sensor_sim)
-# Gercek govde hizina Gauss gurultusu (std) + sabit SAPMA (bias) eklenir.
+# Gazebo kinematik govde hizina Gauss gurultusu ve sabit SAPMA eklenir.
 # dropout_start >= 0 ise o sim aninda dropout_dur saniye yayin durur.
 sensor_sim:
   ros__parameters:

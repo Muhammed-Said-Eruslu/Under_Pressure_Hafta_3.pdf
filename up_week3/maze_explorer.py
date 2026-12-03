@@ -21,6 +21,8 @@ Cikti: /auv/cmd_vel (Twist), /explorer/path (Path), /mission/complete (Bool).
 Kontrol parametreleri config/controller.yaml'dan; ros2 param set ile degistirilebilir.
 """
 import math
+import statistics
+from collections import deque
 
 import rclpy
 from rclpy.node import Node
@@ -31,6 +33,7 @@ from geometry_msgs.msg import PointStamped, PoseStamped, Twist
 from nav_msgs.msg import Odometry, Path
 from sensor_msgs.msg import LaserScan
 from std_msgs.msg import Bool
+from vision_msgs.msg import Detection2DArray
 
 # Yon indeksleri: 0=Dogu(+x), 1=Kuzey(+y), 2=Bati(-x), 3=Guney(-y)
 DIRV = {0: (1, 0), 1: (0, 1), 2: (-1, 0), 3: (0, -1)}
@@ -62,7 +65,9 @@ class MazeExplorer(Node):
 
         self._state = self.EXPLORE
         self._nav = 'DECIDE'
-        self._cell = (0, 0)
+        c = self._p('cell_size')
+        self._cell = (max(0, int(self._p('start_x') / c)),
+                      max(0, int(self._p('start_y') / c)))
         self._heading = int(round(self._p('start_yaw') / (math.pi / 2))) % 4
         self._goal_xy = None
         self._try_heading = self._heading     # denenen yon (henuz onaylanmadi)
@@ -75,7 +80,12 @@ class MazeExplorer(Node):
         self._target_detected = False
         self._target_offset = None
         self._detect_count = 0
+        self._vis_samples = deque(maxlen=120)
+        self._vis_scales = deque(maxlen=25)
+        self._visual_distance = None
+        self._target_height = None
         self._good_since = None
+        self._hold_pose = None
         self._done = False
 
         self._path = Path()
@@ -89,6 +99,8 @@ class MazeExplorer(Node):
                                  self._on_detected, 10)
         self.create_subscription(PointStamped, '/vision/target_offset',
                                  self._on_offset, 10)
+        self.create_subscription(Detection2DArray, '/vision/detections',
+                                 self._on_detections, 10)
         self.pub_cmd = self.create_publisher(Twist, '/auv/cmd_vel', 10)
         self.pub_path = self.create_publisher(Path, '/explorer/path', 10)
         self.pub_done = self.create_publisher(Bool, '/mission/complete', 1)
@@ -118,15 +130,18 @@ class MazeExplorer(Node):
         self.declare_parameter('approach_speed', 0.22)
         self.declare_parameter('vis_kp_ang', 1.2)
         self.declare_parameter('approach_kp', 0.6)
-        self.declare_parameter('target_distance', 1.0)
-        self.declare_parameter('distance_tol', 0.25)
+        self.declare_parameter('target_distance', 1.1)
+        self.declare_parameter('camera_forward_offset', 0.26)
+        self.declare_parameter('distance_tol', 0.15)
         self.declare_parameter('offset_tol', 0.1)
         self.declare_parameter('hold_time', 5.0)
         self.declare_parameter('confirm_frames', 4)
-        self.declare_parameter('min_target_area_entry', 0.10)
-        self.declare_parameter('min_target_area_keep', 0.05)
-        self.declare_parameter('max_target_area_hold', 0.10)
-        self.declare_parameter('max_target_vertical_entry', 0.7)
+        self.declare_parameter('min_target_area_entry', 0.002)
+        self.declare_parameter('min_target_area_keep', 0.0005)
+        self.declare_parameter('min_target_height_hold', 52.0)
+        self.declare_parameter('max_target_height_hold', 76.0)
+        self.declare_parameter('max_target_area_hold', 0.08)
+        self.declare_parameter('max_target_vertical_entry', 0.95)
 
     def _validate_params(self, params):
         """Gecersiz parametre degerlerini reddet."""
@@ -134,7 +149,9 @@ class MazeExplorer(Node):
                     'cell_tol', 'drive_kp', 'safety_margin', 'approach_speed',
                     'vis_kp_ang', 'approach_kp', 'target_distance', 'distance_tol',
                     'offset_tol', 'hold_time', 'min_target_area_entry',
-                    'min_target_area_keep', 'max_target_area_hold',
+                    'min_target_area_keep', 'min_target_height_hold',
+                    'max_target_height_hold',
+                    'max_target_area_hold',
                     'max_target_vertical_entry'}
         for p in params:
             if p.name in positive and p.value is not None and p.value <= 0.0:
@@ -144,6 +161,10 @@ class MazeExplorer(Node):
             if p.name == 'confirm_frames' and p.value is not None and p.value < 1:
                 return SetParametersResult(
                     successful=False, reason='confirm_frames >= 1 olmali')
+            if (p.name == 'camera_forward_offset' and p.value is not None and
+                    p.value < 0.0):
+                return SetParametersResult(
+                    successful=False, reason='camera_forward_offset negatif olamaz')
         return SetParametersResult(successful=True)
 
     def _p(self, name):
@@ -179,10 +200,52 @@ class MazeExplorer(Node):
         """Kararli kirmizi tespit durumunu izle."""
         self._detect_count = self._detect_count + 1 if msg.data else 0
         self._target_detected = msg.data
+        if not msg.data:
+            self._vis_samples.clear()
+            self._vis_scales.clear()
+            self._visual_distance = None
+            self._target_height = None
 
     def _on_offset(self, msg):
         """Hedef merkezinin normalize sapmasini sakla (PointStamped: x,y,z)."""
         self._target_offset = (msg.point.x, msg.point.y, msg.point.z)
+
+    def _on_detections(self, msg):
+        """Hedefin piksel yuksekliginden hareket tabanli menzil kestir."""
+        if msg.detections:
+            self._target_height = msg.detections[0].bbox.size_y
+            self._update_visual_range(self._target_height)
+        else:
+            self._target_height = None
+
+    def _update_visual_range(self, size):
+        """
+        Gorunur boyutun hareketle degisiminden hedef menzilini kestir.
+
+        Sabit hedefin gorunur piksel yuksekligi s icin s=k/d'dir.
+        Iki poz arasindaki ilerleme ve boyut degisimi k'yi verir; hedefin dunya
+        koordinati veya fiziksel boyutu gerekmez. Medyan tek karelik kirpilmaya
+        dayaniklidir. Yalniz benzer bakis yonlu olcumler karsilastirilir.
+        """
+        if self._pose is None or size <= 0.0:
+            return
+        x, y, yaw = self._pose
+        candidates = []
+        for px, py, pyaw, psize in self._vis_samples:
+            moved = math.hypot(x - px, y - py)
+            if not (0.25 <= moved <= 0.8 and abs(wrap(yaw - pyaw)) < 0.25):
+                continue
+            delta = abs(size - psize)
+            if delta < 0.15 * min(size, psize):
+                continue
+            scale = moved * size * psize / delta
+            if 30.0 < scale < 600.0:
+                candidates.append((abs(moved - 0.45), scale))
+        if candidates:
+            self._vis_scales.append(min(candidates)[1])
+        self._vis_samples.append((x, y, yaw, size))
+        if len(self._vis_scales) >= 3:
+            self._visual_distance = statistics.median(self._vis_scales) / size
 
     # ---------- lidar ----------
     def _sector_min(self, lo_deg, hi_deg):
@@ -205,7 +268,7 @@ class MazeExplorer(Node):
     def _cell_center(self, i, j):
         """Hucre (i, j) merkezinin dunya koordinati."""
         c = self._p('cell_size')
-        return (self._p('start_x') + i * c, self._p('start_y') + j * c)
+        return ((i + 0.5) * c, (j + 0.5) * c)
 
     # ---------- kontrol dongusu ----------
     def _control_loop(self):
@@ -217,11 +280,18 @@ class MazeExplorer(Node):
         if self._scan is None or self._pose is None:
             return
 
+        vis_near = (self._visual_distance is not None and
+                    0.2 < self._visual_distance < 1.8)
+        visible = self._target_offset is not None
+        early_entry = (visible and vis_near and
+                       abs(self._target_offset[1]) <
+                       self._p('max_target_vertical_entry') and
+                       self._target_offset[2] > self._p('min_target_area_entry'))
+        close_entry = (visible and abs(self._target_offset[1]) < 0.7 and
+                       self._target_offset[2] > 0.10)
         if (self._state == self.EXPLORE and
                 self._detect_count >= self._p('confirm_frames') and
-                self._target_offset is not None and
-                abs(self._target_offset[1]) < self._p('max_target_vertical_entry') and
-                self._target_offset[2] > self._p('min_target_area_entry')):
+                (early_entry or close_entry)):
             self._state = self.APPROACH
             self.get_logger().info('Hedef kararli tespit edildi -> APPROACH')
 
@@ -306,7 +376,7 @@ class MazeExplorer(Node):
         """
         Denenen komsu hucre merkezine poz-tabanli git; ILERLEME ile onayla.
 
-        Hedefe varirsa (ILERLEME) yon acikti -> hucre islenir. ~6 s icinde yeterli
+        Hedefe varirsa (ILERLEME) yon acikti -> hucre islenir. 4.5 s icinde yeterli
         ilerleme olmazsa gercek duvardir -> o yon bu hucrede 'blocked' ve yeniden
         karar. Boylece sahte ON okumasi gerçek duvardan ayrilir.
         """
@@ -319,8 +389,8 @@ class MazeExplorer(Node):
             # Hucreyi kestirilen poza GORE yeniden hesapla: artimli sayim zamanla
             # EKF pozundan kopuyor; poza sabitlemek ic tutarliligi korur.
             c = self._p('cell_size')
-            ci = max(0, int(round((x - self._p('start_x')) / c)))
-            cj = max(0, int(round((y - self._p('start_y')) / c)))
+            ci = max(0, int(x / c))
+            cj = max(0, int(y / c))
             self._cell = (ci, cj)
             self._blocked = set()
             self._nav = 'DECIDE'
@@ -365,22 +435,40 @@ class MazeExplorer(Node):
         cmd = Twist()
         now = self._now()
         if not self._target_detected or self._target_offset is None:
-            if self._good_since is None:
-                self.get_logger().info('Hedef kayboldu -> EXPLORE')
-                self._state = self.EXPLORE
-                self._nav = 'DECIDE'
-            return self._explore()
+            self.get_logger().info('Hedef kayboldu -> EXPLORE')
+            self._good_since = None
+            self._hold_pose = None
+            self._state = self.EXPLORE
+            self._nav = 'DECIDE'
+            return Twist()
 
         if self._target_offset[2] < self._p('min_target_area_keep'):
             self.get_logger().info('Hedef gorunur alani kucuk -> EXPLORE')
             self._good_since = None
+            self._hold_pose = None
             self._state = self.EXPLORE
             self._nav = 'DECIDE'
             return Twist()
 
         off_x = self._target_offset[0]
         front = self._sector_min(-5, 5)
-        dist_err = front - self._p('target_distance')
+        # Lidar govde merkezinde, kamera 0.26 m ileride. PDF kameradan hedef
+        # yuzeyine 1.0 m ister; lidar menzilinden bu ofseti cikar.
+        lidar_camera_dist = front - self._p('camera_forward_offset')
+        camera_dist = (self._visual_distance if self._visual_distance is not None
+                       and 0.2 < self._visual_distance < 3.0 else lidar_camera_dist)
+        if self._good_since is not None:
+            moved = math.hypot(self._pose[0] - self._hold_pose[0],
+                               self._pose[1] - self._hold_pose[1])
+            if abs(off_x) <= self._p('offset_tol') and moved < 0.10:
+                # Robot dururken tek karelik menzil/alan titremesi fiziksel
+                # mesafeyi degistirmez; 5 s'lik tutma bu durumda devam eder.
+                if now - self._good_since >= self._p('hold_time'):
+                    self._finish(camera_dist, off_x)
+                return Twist()
+            self._good_since = None
+            self._hold_pose = None
+        dist_err = camera_dist - self._p('target_distance')
         ts = self._p('turn_speed')
         cmd.angular.z = clamp(-self._p('vis_kp_ang') * off_x, -ts, ts)
         v = clamp(self._p('approach_kp') * dist_err, -0.08, self._p('approach_speed'))
@@ -389,8 +477,10 @@ class MazeExplorer(Node):
         cmd.linear.x = v
 
         in_tol = (abs(off_x) <= self._p('offset_tol') and
-                  self._p('min_target_area_keep') <= self._target_offset[2] <=
-                  self._p('max_target_area_hold') and
+                  self._target_height is not None and
+                  self._p('min_target_height_hold') <= self._target_height <=
+                  self._p('max_target_height_hold') and
+                  self._target_offset[2] <= self._p('max_target_area_hold') and
                   abs(dist_err) <= self._p('distance_tol'))
         if in_tol:
             # 5 saniyelik tutma boyunca geri surmek yan duvara carpabiliyordu.
@@ -398,14 +488,11 @@ class MazeExplorer(Node):
             cmd.angular.z = 0.0
             if self._good_since is None:
                 self._good_since = now
+                self._hold_pose = self._pose[:2]
                 self.get_logger().info(
-                    f'Hedef toleransta (|x|={abs(off_x):.3f}, mesafe={front:.2f}m); '
+                    f'Hedef toleransta (|x|={abs(off_x):.3f}, '
+                    f'kamera mesafesi={camera_dist:.2f}m); '
                     f'{self._p("hold_time"):.0f}s tutuluyor')
-            elif now - self._good_since >= self._p('hold_time'):
-                self._finish(front, off_x)
-                return Twist()
-        else:
-            self._good_since = None
         return cmd
 
     def _finish(self, front, off_x):
@@ -431,7 +518,8 @@ class MazeExplorer(Node):
         p = self._pose
         ps = f'({p[0]:.2f},{p[1]:.2f},{math.degrees(p[2]):.0f})' if p else '-'
         extra = (f'hucre={self._cell} yon={self._heading} nav={self._nav}'
-                 if self._state == self.EXPLORE else f'tespit={self._detect_count}')
+                 if self._state == self.EXPLORE else
+                 f'tespit={self._detect_count} gorsel_menzil={self._visual_distance}')
         self.get_logger().info(
             f'[{self._state}] poz={ps} {extra} v={cmd.linear.x:.2f} w={cmd.angular.z:.2f}')
 

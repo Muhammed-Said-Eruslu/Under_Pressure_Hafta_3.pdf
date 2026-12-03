@@ -8,7 +8,7 @@ Iki farkli labirent (maze_a, maze_b) uretir. Her biri:
   - tamamen kapali dis sinir (arac ic baslangic hucresinde dogar),
   - baslangictan hedefe en kisa yol >= MIN_PATH_M ve >= MIN_TURNS donus,
   - hedef baslangic hucresinden ve ilk kamera gorus hattindan GORUNMEZ,
-  - biri kirmiziya yakin (cikmaz sokakta) iki celdirici.
+  - biri kirmiziya yakin, kesif yolunda gorulen iki celdirici.
 
 Uretici, SAG-EL DUVAR TAKIBI algoritmasini grid uzerinde simule ederek gercek
 kesif dugumunun hedefe ulasacagini dogrular; aksi halde o tohumu/konfigurasyonu
@@ -295,14 +295,10 @@ def build(seed_start, name):
         blocked = any(_wall_blocks(s, tg, o, a, b, c0) for (o, a, b, c0) in segs)
         if not blocked:
             continue
-        # celdiriciler: kirmiziya yakin olan, takipcinin ziyaret ettigi bir cikmazda
-        des = [d for d in dead_ends(openset)
-               if d != target and d != start and d in visited]
-        if not des:
-            des = [d for d in dead_ends(openset) if d != target and d != start]
-        if not des:
+        # Turuncu celdirici varsayilan kesif yolunda erkenden kameraya girer.
+        if len(visited) < 3:
             continue
-        near_red = des[0]
+        near_red = visited[2]
         # digeri: yol uzerinde, baslangica yakin olmayan bir ziyaret hucresi
         others = [v for v in visited if v not in (start, target, near_red)]
         other = others[len(others) // 2] if others else path[len(path) // 2]
@@ -445,7 +441,7 @@ def emit_sdf(m, world, lighting):
           <size>0.5 0.5 0.6</size></box></geometry></collision>''',
                                amb='0.6 0.03 0.03 1', dif='0.85 0.05 0.05 1'))
     # Celdiriciler gorseldir ve hucre kosesine konur: lidar merkez yolunu kapatmaz.
-    # kirmiziya yakin celdirici: turuncu, cikmaz sokakta
+    # kirmiziya yakin celdirici: turuncu, kesif yolunda
     ox, oy = cell_center(m['near_red'])
     out.append(BOX_TMPL.format(mname='distractor_orange', cx=ox + 0.55,
                                cy=oy + 0.55, cz=0.25,

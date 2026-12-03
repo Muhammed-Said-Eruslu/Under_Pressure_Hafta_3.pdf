@@ -498,7 +498,7 @@
     </model>
     <model name="distractor_orange">
       <static>true</static>
-      <pose>1.4500 6.8500 0.2500 0 0 0</pose>
+      <pose>1.4500 5.0500 0.2500 0 0 0</pose>
       <link name="link">
 
         <visual name="visual">

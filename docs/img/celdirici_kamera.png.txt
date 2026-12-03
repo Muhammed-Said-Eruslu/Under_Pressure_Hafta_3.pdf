@@ -1,0 +1,3 @@
+orange_pixels=6145
+target_detected=false
+frame_stamp=12.300000000

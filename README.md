@@ -1,13 +1,13 @@
 # up_week3: Under Pressure AUV Team, 3. Hafta (Son Gorev)
 
 Araca bagli ileri bakan kamera, **EKF sensor fuzyonu**, onceden bilinmeyen bir
-**labirentte otonom kesif** (koridor ortalama + sag-el donus karari) ve **kirmizi
+**labirentte otonom kesif** (hucre tabanli sag-el karari) ve **kirmizi
 hedefe gorsel servolama** ile yaklasma. Calisma 1. (`up_week1`) ve 2. (`up_week2`)
 hafta paketlerinin **uzerine** kuruludur ve onlarin dugumlerini yeniden kullanir.
 
-| Labirent A | Labirent B | Kamera tespiti | Gercek / fuzyon / ham iz |
+| Labirent A (Gazebo) | Labirent B (Gazebo) | Kamera tespiti | RViz gercek / kestirilen iz |
 |---|---|---|---|
-| ![maze A](docs/img/maze_a_genel.png) | ![maze B](docs/img/maze_b_genel.png) | ![kamera](docs/img/kamera_tespit.png) | ![iz](docs/img/rviz_iz.png) |
+| ![maze A](docs/img/maze_a_gazebo.png) | ![maze B](docs/img/maze_b_gazebo.png) | ![kamera](docs/img/kamera_tespit.png) | ![RViz](docs/img/rviz_gercek.png) |
 
 ---
 
@@ -42,14 +42,16 @@ sudo apt install ros-humble-ros-gz ros-humble-vision-msgs ros-humble-cv-bridge \
 
 ## 3. Derleme (baska bir bilgisayarda)
 
-Uc paket de ayni calisma alaninda olmalidir. Hicbir dosyada bilgisayara ozgu yol
-yoktur; her sey `get_package_share_directory` ile bulunur.
+Hafta 1 ve 2 paketlerinin kaynaklari `prerequisites/` altinda ayri ROS paketleri
+olarak teslim edilir. Uc paket ayni calisma alaninin `src/` dizininde olmalidir.
+`prerequisites/COLCON_IGNORE`, depodaki yedeklerin ikinci kez derlenmesini onler.
+Calisma sirasinda dosyalar `get_package_share_directory` ile bulunur.
 
 ```bash
 mkdir -p ~/ros2_ws/src && cd ~/ros2_ws/src
-git clone <up_week1 deposu> up_week1
-git clone <up_week2 deposu> up_week2
-git clone <up_week3 deposu> up_week3
+git clone https://github.com/Muhammed-Said-Eruslu/Under_Pressure_Hafta_3.pdf.git up_week3
+cp -a up_week3/prerequisites/up_week1 ./up_week1
+cp -a up_week3/prerequisites/up_week2 ./up_week2
 cd ~/ros2_ws
 source /opt/ros/humble/setup.bash
 colcon build --packages-select up_week1 up_week2 up_week3
@@ -67,7 +69,7 @@ ros2 launch up_week3 week3.launch.py
 ros2 launch up_week3 week3.launch.py maze:=b lighting:=dim
 
 # Farkli baslangic konumu/yonu (kod degismeden)
-ros2 launch up_week3 week3.launch.py x:=0.75 y:=0.75 yaw:=1.5708
+ros2 launch up_week3 week3.launch.py x:=0.90 y:=2.70 yaw:=1.5708
 
 # Degerlendirme araci ile (ground truth'a gore olcum)
 ros2 launch up_week3 week3.launch.py maze:=a evaluator:=true label:=a_normal
@@ -94,10 +96,11 @@ ros2 launch up_week3 week3.launch.py dropout_start:=60
 
 | Dugum | Paket | Gorev |
 |---|---|---|
-| `sensor_sim` | up_week3 | Gercek govde hizindan **gurultulu + bias'li DVL** olcumu uretir (`/dvl/twist`). Planli kesinti destekler. |
+| `sensor_sim` | up_week3 | Gazebo kinematik hizindan **gurultulu + bias'li hiz** olcumu uretir (`/dvl/twist`); pozisyon alanini okumaz. Planli kesinti destekler. |
 | `state_estimator` | up_week3 | **EKF** ile manyetometre + IMU gyro + DVL'yi birlestirir; `/odometry/filtered` (kovaryansli, TF) ve `/odometry/raw` yayinlar. |
-| `maze_explorer` | up_week3 | Lidar + kestirimle **otonom kesif** (koridor ortalama + sag-el) ve kirmizi hedefe **gorsel servolama**. `/auv/cmd_vel`, `/explorer/path`, `/mission/complete`. |
+| `maze_explorer` | up_week3 | Lidar + kestirimle **otonom kesif** (sag-el) ve kirmizi hedefe **gorsel servolama**. `/auv/cmd_vel`, `/explorer/path`, `/mission/complete`. |
 | `mission_evaluator` | up_week3 | Ground truth + temas sensoruyle gorev/kestirim basarimi olcer; CSV/MD/grafik yazar. |
+| `truth_path` | up_week3 | Yalniz `rviz:=true` iken gercek yolu RViz icin yayinlar; kontrol/fuzyona bagli degildir. |
 | `red_target_detector` | up_week2 | `/camera/image_raw`'da kirmizi hedefi tespit eder; `/vision/*` yayinlar (onceki paketten). |
 | `heartbeat_publisher/subscriber`, `camera_monitor` | up_week1 | Onceki haftanin canlilik ve kamera izleme dugumleri (korundu). |
 
@@ -109,9 +112,11 @@ ros2 launch up_week3 week3.launch.py dropout_start:=60
 | `/imu/data` | sensor_msgs/Imu | Gazebo→ROS | IMU (aci hizi + ivme, gurultulu) |
 | `/mag` | sensor_msgs/MagneticField | Gazebo→ROS | Manyetometre (mutlak yon referansi) |
 | `/scan` | sensor_msgs/LaserScan | Gazebo→ROS | 2D lidar, 181 isin, ±90°, 8 m |
-| `/dvl/twist` | geometry_msgs/TwistStamped | sensor_sim | Gurultulu + bias'li govde hizi (DVL) |
-| `/auv/ground_truth` | nav_msgs/Odometry | Gazebo→ROS | **Gercek** poz — yalnizca evaluator + sensor_sim |
-| `/auv/cmd_vel` | geometry_msgs/Twist | ROS→Gazebo | Itici komutu (linear.x, angular.z) |
+| `/dvl/twist` | geometry_msgs/TwistStamped | sensor_sim | Gazebo hizindan turetilmis gurultulu + bias'li govde hizi |
+| `/auv/velocity_sensor_source` | nav_msgs/Odometry | Gazebo→ROS | Hiz olcumu girdisi; sensor_sim yalniz twist alanini okur |
+| `/auv/ground_truth` | nav_msgs/Odometry | Gazebo→ROS | **Gercek** poz — yalnizca evaluator ve gorsellestirme |
+| `/ground_truth/path` | nav_msgs/Path | truth_path | RViz acikken gercek yol gorsellestirmesi |
+| `/auv/cmd_vel` | geometry_msgs/Twist | ROS→Gazebo | Surus komutu (linear.x m/s, angular.z rad/s) |
 | `/auv/contacts` | ros_gz_interfaces/Contacts | Gazebo→ROS | Govde temasi (carpisma tespiti) |
 | `/odometry/filtered` | nav_msgs/Odometry | state_estimator | **Fuzyon** kestirimi (kovaryansli), ≥20 Hz |
 | `/odometry/raw` | nav_msgs/Odometry | state_estimator | Ham olu hesap (kiyas icin) |
@@ -147,15 +152,15 @@ duzlemsel platform. Iki **kure** tahrik tekeri + bir destek ile **diferansiyel s
 
 | Sensor | Topic | Olcum | Gurultu | Neden |
 |---|---|---|---|---|
-| Kamera | `/camera/image_raw` | 640×480 RGB, 10 Hz | — | Kirmizi hedef tespiti (gorsel takip) |
+| Kamera | `/camera/image_raw` | 640×480 RGB, 10 Hz | piksel basina Gaussian std 0.005 | Kirmizi hedef tespiti (gorsel takip) |
 | IMU | `/imu/data` | aci hizi + ivme | gyro std 0.009 rad/s, bias 0.0008 rad/s (z); ivme std 0.05 m/s² | Yaw hizi (surec + ham yon) |
 | Manyetometre | `/mag` | manyetik alan | std 2e-7 T (~0.6°) | **Mutlak yon** (fuzyonda yon suruklenmesini sinirlar) |
 | 2D Lidar | `/scan` | 181 isin, ±90°, 0.12–8 m | std 0.01 m | Duvar mesafeleri (kesif + guvenlik) |
-| DVL (hiz) | `/dvl/twist` | govde hizi vx, vy | std 0.02 m/s **+ sabit bias** (0.008, −0.004) m/s | Hiz kaynagi; bias fuzyonun test edilmesini saglar |
-| Temas | `/auv/contacts` | govde carpismasi | — | Carpisma tespiti (yalnizca evaluator) |
+| Simule hiz sensoru | `/dvl/twist` | Gazebo kinematik govde hizi vx, vy | std 0.02 m/s **+ sabit bias** (0.008, −0.004) m/s | Gurultulu hiz kaynagi; bias fuzyonun test edilmesini saglar |
+| Temas | `/auv/contacts` | ikili fiziksel temas | temas olayina sayisal gurultu uygulanmaz | Carpisma tespiti (yalnizca evaluator) |
 
 Gurultu/bias degerleri simulasyon olceginde makul buyuklukte secildi: DVL bias'i
-(~0.03 m/s) 100 s'de ~3 m olu-hesap suruklenmesi yaratacak kadar belirgin, boylece
+(~0.008 m/s) 100 s'de ~0.8 m olu-hesap suruklenmesi yaratacak kadar belirgin, boylece
 fuzyonun katkisi gozlemlenebilir; manyetometre gurultusu (~0.6°) yonun mutlak ama
 gurultulu kalmasini saglar.
 
@@ -201,33 +206,47 @@ Durum makinesi:
 3. Secilen komsu hucre merkezine kestirilen pozla ilerle. Komşu hucreye varilirsa
    yonu onayla; 4.5 s'de 0.4 m ilerlenemezse veya 12 s'de merkeze varilamazsa
    yonu gecici bloke edip yeniden karar ver.
-4. Surus sirasinda yanal okumalardan koridor ortalama duzeltmesi uygula. On mesafe
+4. Koridor ortalama kazanci varsayilan olarak 0'dır; calisma aninda ayarlanabilir. On mesafe
    `safety_margin` altina inerse yavasca geri cekil. Bu esik WSL lidar artefakti
    nedeniyle asiri buyutulemez; gercek carpismalar degerlendiricide ayrica sayilir.
 
 **APPROACH — gorsel servolama:** kirmizi hedef `confirm_frames` kare kararli tespit
-edilince, dikey konumu `|y| < 0.7` ve gorunur alan payi `> 0.10` ise gecilir.
-Gorunur alan payi `< 0.05` olursa kesfe donulur. Bu kosullar, duvar ustunden
-gorunen kucuk kirmizi parcaya yanlis yaklasmayi engeller.
-Alan payi `> 0.10` iken hedef fazla yakin kabul edilir ve 5 s tutma baslamaz.
-`/vision/target_offset.x` ile hedef yatayda merkeze alinir
-(`ω = −vis_kp·x`), on lidar mesafesiyle `target_distance`'a (1.0 m) yaklasilir.
-Celdiricilere yonelinmez (detektor yalnizca kirmiziyi bildirir).
+edilince, `/vision/detections` kutusunun piksel yuksekligi ile kestirilen menzil
+1.8 m altinda ve alan payi `> 0.002` ise erken gecilir. Menzil olusmadiysa
+yakindan gorunen (`|y| < 0.7`, alan `> 0.10`) hedef icin yedek gecis vardir.
+Gorunur alan payi `< 0.0005` olursa kesfe donulur. Kismen ortulu hedef loşta
+gorunurken bu esik takibi korur. Tutma, gorunur kutu yuksekligi `52–76 px`
+arasindayken baslar; bu goruntu tabanli esik normal/los aydinlatmada alan
+payindan daha kararli bir yakinlik kontroludur. Alan payi `> 0.08` iken de
+tutma baslamaz. Arac dururken anlik piksel/menzil oynamasi tutmayi bozmaz;
+merkez kaybi veya 0.10 m'den fazla yer degistirme tutmayi sifirlar.
+`/vision/target_offset.x` hedefi yatayda merkeze alir (`ω = −vis_kp·x`).
+Ardisik goruntulerde hedefin piksel yuksekligi `s=k/d` ve kestirilen hareket
+farki kullanilarak `k` medyanla ogrenilir; hedefin dunya koordinati ve fiziksel
+boyutu kontrolcuye verilmez. Gorsel menzil mevcut degilse on lidar menzilinden
+kameranin 0.26 m ileri ofseti cikarilir. Celdiricilere yonelinmez (detektor
+yalnizca kirmiziyi bildirir).
 
-**DONE — gorev tamam:** `|x| ≤ offset_tol` ve `|mesafe − 1.0| ≤ distance_tol` kosulu
-`hold_time` (5 s) kesintisiz saglanirsa arac durur ve `/mission/complete = true` yayinlar.
+**DONE — gorev tamam:** `|x| ≤ offset_tol` ve kestirilen kamera mesafesi
+`1.1 ± 0.25 m` kosulu `hold_time` (5 s) kesintisiz saglanirsa arac durur ve
+`/mission/complete = true` yayinlar. Bagimsiz degerlendirici, gercek kamera
+mesafesinin odevin `1.0 ± 0.25 m` bandinda oldugunu ayrica denetler.
 
 ## 11. Parametreler
 
 Hepsi config dosyalarindan yuklenir; `maze_explorer` parametreleri `ros2 param set`
-ile calisirken degistirilebilir (gecersiz ≤0 degerler reddedilir).
+ile calisirken degistirilebilir (pozitif olmasi gereken parametrelerde ≤0 reddedilir).
 
 **`config/controller.yaml` (maze_explorer):**
 
 | Parametre | Varsayilan | Anlami |
 |---|---|---|
+| `odom_frame` | `odom` | Kestirim izinin referans cercevesi |
+| `start_x`, `start_y`, `start_yaw` | 0.9 m, 0.9 m, 1.5708 rad | Baslangic pozu; launch tarafindan degistirilir |
 | `cruise_speed` | 0.42 m/s | Seyir hizi |
 | `turn_speed` | 0.9 rad/s | Azami donus hizi |
+| `yaw_tol` | 0.12 rad | Ileri surusten once hizalanma esigi |
+| `cell_tol` | 0.22 m | Komsu hucreye varis esigi |
 | `cell_size` | 1.8 m | Bilinen izgara hucresi boyu |
 | `open_thresh` | 1.3 m | Acik yon esigi |
 | `drive_kp` | 1.6 | Hedef dogrultusu kazanci |
@@ -236,22 +255,44 @@ ile calisirken degistirilebilir (gecersiz ≤0 degerler reddedilir).
 | `approach_speed` | 0.22 m/s | Yaklasma hizi |
 | `vis_kp_ang` | 1.2 | offset.x → yaw kazanci |
 | `approach_kp` | 0.6 | mesafe hatasi → hiz |
-| `target_distance` | 1.0 m | Hedef yuzeyine durma mesafesi |
-| `distance_tol` | 0.25 m | Mesafe toleransi |
+| `target_distance` | 1.1 m | Kamera-hedef durma setpoint'i (odev bandi icinde) |
+| `camera_forward_offset` | 0.26 m | Kameranin lidardan ileri mesafesi, yedek menzil icin |
+| `distance_tol` | 0.25 m | Kestirilen mesafe toleransi |
 | `offset_tol` | 0.1 | Merkez toleransi (normalize) |
 | `hold_time` | 5.0 s | Kesintisiz saglama suresi |
 | `confirm_frames` | 4 | Kararli tespit karesi |
-| `min_target_area_entry` | 0.10 | Yaklasmaya gecis icin asgari alan payi |
-| `min_target_area_keep` | 0.05 | Yaklasmada hedefi izlemek icin asgari alan payi |
-| `max_target_area_hold` | 0.10 | Fazla yakinken tutmayi baslatmama esigi |
-| `max_target_vertical_entry` | 0.7 | Geciste azami normalize dikey sapma |
+| `min_target_area_entry` | 0.002 | Gorsel menzille yaklasmaya gecis icin alan payi |
+| `min_target_area_keep` | 0.0005 | Yaklasmada hedefi izlemek icin alan payi |
+| `min_target_height_hold` | 52 px | Uzak hedefte tutmayi baslatmama esigi |
+| `max_target_height_hold` | 76 px | Fazla yakinken tutmayi baslatmama esigi |
+| `max_target_area_hold` | 0.08 | Fazla yakinken tutmayi baslatmama esigi |
+| `max_target_vertical_entry` | 0.95 | Erken geciste azami normalize dikey sapma |
 
-**`config/estimator.yaml` (state_estimator):** `rate` 50 Hz, `q_std`
-[0.02,0.02,0.01,0.30,0.50], `r_yaw` 0.03, `r_omega` 0.02, `r_v` 0.08,
-`sensor_timeout` 2.0 s.
+**`config/estimator.yaml` (state_estimator):**
 
-**`config/sensors.yaml` (sensor_sim):** `dvl_noise_std` 0.02, `dvl_bias_x` 0.008,
-`dvl_bias_y` −0.004, `publish_rate` 20 Hz, `dropout_start` −1, `dropout_dur` 5.
+| Parametre | Varsayilan | Anlami |
+|---|---|---|
+| `rate` | 50 Hz | EKF yayin ve tahmin frekansi |
+| `odom_frame`, `base_frame` | `odom`, `base_link` | TF cerceve adlari |
+| `publish_tf` | true | odom→base_link yayinini ac |
+| `q_std` | [0.02, 0.02, 0.01, 0.30, 0.50] | x, y, yaw, hiz ve yaw hizi surec gurultusu std |
+| `r_yaw` | 0.03 rad² | Manyetometre yaw olcum kovaryansi |
+| `r_omega` | 0.02 (rad/s)² | IMU gyro olcum kovaryansi |
+| `r_v` | 0.08 (m/s)² | DVL ileri hiz olcum kovaryansi |
+| `sensor_timeout` | 2.0 s | Eksik sensor uyari ve devre disi esigi |
+
+**`config/sensors.yaml` (sensor_sim):**
+
+| Parametre | Varsayilan | Anlami |
+|---|---|---|
+| `dvl_noise_std` | 0.02 m/s | DVL Gaussian gurultu std |
+| `dvl_bias_x`, `dvl_bias_y` | 0.008, -0.004 m/s | DVL sabit hiz sapmasi |
+| `publish_rate` | 20 Hz | Sentetik DVL yayin frekansi |
+| `dropout_start` | -1 s | Kesinti baslangici; negatifse kapali |
+| `dropout_dur` | 5 s | Kesinti suresi |
+| `seed` | 12345 | Tekrarlanabilir DVL gurultusu icin rastgele tohum |
+
+Tum dugumlerde `use_sim_time=true` yuklenir; sureler Gazebo simulasyon zamanidir.
 
 ```bash
 # Ornek: guvenlik mesafesini buyut, gecersiz degeri reddet
@@ -272,7 +313,7 @@ carpisma geometrisi vardir.
 
 **maze_a** (S=baslangic, T=hedef, o=turuncu celdirici, x=mavi celdirici):
 - Baslangic (0.90, 0.90), yon +y; hedef (8.10, 2.70).
-- Turuncu celdirici (1.45, 6.85), mavi celdirici (5.05, 6.85).
+- Turuncu celdirici (1.45, 5.05), mavi celdirici (5.05, 6.85).
 - En kisa yol 16.2 m, 4 donus;
   7 cikmaz, 9 ayrim,
   2 ek dongu.
@@ -286,9 +327,9 @@ carpisma geometrisi vardir.
 # ##### # #######
 #       #       #
 # ######### ### #
-#o#  x    # #   #
+# #  x    # #   #
 ### ##### ### # #
-#   #   # #   # #
+#o  #   # #   # #
 # ### # # # ### #
 # # # # #T  #   #
 # # # # ##### ###
@@ -298,7 +339,7 @@ carpisma geometrisi vardir.
 
 **maze_b** (S=baslangic, T=hedef, o=turuncu celdirici, x=mavi celdirici):
 - Baslangic (0.90, 0.90), yon +y; hedef (8.10, 9.90).
-- Turuncu celdirici (3.25, 6.85), mavi celdirici (5.05, 6.85).
+- Turuncu celdirici (1.45, 5.05), mavi celdirici (5.05, 6.85).
 - En kisa yol 16.2 m, 4 donus;
   9 cikmaz, 9 ayrim,
   2 ek dongu.
@@ -312,9 +353,9 @@ carpisma geometrisi vardir.
 ### # ### # # # #
 #         # # # #
 # ### ##### ### #
-#  o#x#   # #   #
+#   #x#   # #   #
 ##### # ### # ###
-#     # #   #   #
+#o    # #   #   #
 # ##### # ### # #
 # #     #   # # #
 # # ### ### ### #
@@ -339,18 +380,32 @@ mesafe/merkez hatasi. Ayrintili sonuclar `RAPOR.md` ve `docs/olcum/`'da.
 
 ## 14. Sinirliliklar
 
-- **Kamera FPS:** WSL yazilimsal render'da kamera ~6–8 Hz (ayar 10 Hz); detektor her
-  hizda calisir. Gercek GPU'da 10 Hz'e ulasir.
+- **Kamera FPS:** WSL yazilimsal render'da kamera cogunlukla 4–9 Hz (ayar 10 Hz);
+  detektor bu olculen hizlarda calisir.
 - **gpu_lidar:** yalnizca `LIBGL_ALWAYS_SOFTWARE=1` ile dogru (launch otomatik ayarlar).
 - DVL bias'i fuzyonda tahmin edilmedigi icin uzun kosularda fuzyon konumunda yon-yonlu
   (along-track) kucuk bir artik sapma kalir; yine de ham odometriden dusuktur.
+- `/dvl/twist` fiziksel bir DVL degil, Gazebo kinematik hizindan turetilen
+  sentetik olcumdur. Ham kinematik hiz yalnizca sensor_sim icinde gurultu ve bias
+  eklemek icin kullanilir; konum alani kullanilmaz.
 
 ## 15. Kaynaklar ve yapay zeka destegi
 
 - ROS 2 Humble, Gazebo Fortress (DiffDrive / OdometryPublisher / Imu / Magnetometer /
   Contact / gpu_lidar sistem eklentileri), ros_gz_bridge, OpenCV, vision_msgs belgeleri.
+- SDFormat sensor semasi: https://sdformat.org/spec/1.7/sensor/ (kamera piksel gurultusu).
 - gz-sim `diff_drive.sdf` ornegi (kure teker yaklasimi).
 - EKF ve unicycle modeli standart literatur; kod, dunya ureticisi, degerlendirme araci
-  ve belgeler **yapay zeka destegi (Claude)** ile hazirlandi. Tum degerler bu ortamda
+  ve belgeler **yapay zeka destegi (Claude ve Codex)** ile hazirlandi. Tum degerler bu ortamda
   calistirilarak olculdu; tasarim kararlari RAPOR.md'de gerekcelendirildi.
-```
+
+## 16. Teslim kanitlari
+
+Son sekiz kosu **8/8 basari, 0 fiziksel temas** ve 8/8 fuzyon RMSE kazanimi verdi.
+Son konum orani 7/8 kosuda <%3; B/los/kuzey kosusunda %3,02'dir.
+Tam tablo ve aciklamalar [`RAPOR.pdf`](RAPOR.pdf) ile [`RAPOR.md`](RAPOR.md),
+ham olcumler [`docs/olcum/`](docs/olcum/), PDF ister denetimi
+[`docs/UYGUNLUK_DENETIMI.md`](docs/UYGUNLUK_DENETIMI.md) icindedir.
+Bes saniyelik DVL kesintisi ve canli parametre degisikligi ayri kanitlandi.
+Adayin kendi sesiyle 6–10 dakikalik kesintisiz demo videosu henuz cekilmemistir;
+[`docs/VIDEO_SENARYO.md`](docs/VIDEO_SENARYO.md) cekim akisidir.

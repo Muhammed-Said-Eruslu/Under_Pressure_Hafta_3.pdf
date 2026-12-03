@@ -9,7 +9,7 @@ __pycache__/
 *.pyo
 *.egg-info/
 
-# Degerlendirme ciktilari (koda dahil degil; koarak uretilir)
+# Degerlendirme ciktilari (koda dahil degil; kosarak uretilir)
 # ~/eval_results altinda; docs/olcum/ icine secilenler elle kopyalanir
 
 # Editor / OS

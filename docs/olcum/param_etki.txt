@@ -1,0 +1,14 @@
+Canli parametre etkisi - maze_a normal
+Baslangic: cruise_speed=0.42 m/s
+[maze_explorer-11] [INFO] [1796303214.478696140] [maze_explorer]: [EXPLORE] poz=(0.90,1.21,90) hucre=(0, 0) yon=1 nav=DRIVE v=0.42 w=-0.00
+$ ros2 param set /maze_explorer cruise_speed 0.20
+Set parameter successful
+[maze_explorer-11] [INFO] [1796303221.521133317] [maze_explorer]: [EXPLORE] poz=(0.90,2.82,90) hucre=(0, 1) yon=1 nav=DRIVE v=0.20 w=-0.00
+$ ros2 param get /maze_explorer cruise_speed
+Double value is: 0.2
+$ ros2 param set /maze_explorer safety_margin 0.0
+Setting parameter failed: safety_margin pozitif olmali, verilen: 0.0
+$ ros2 param get /maze_explorer safety_margin
+Double value is: 0.28
+$ ros2 param set /maze_explorer cruise_speed 0.42
+Set parameter successful

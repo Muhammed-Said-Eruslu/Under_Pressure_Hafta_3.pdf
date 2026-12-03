@@ -5,3 +5,5 @@ $ ros2 param set /maze_explorer safety_margin 0.0
 Setting parameter failed: safety_margin pozitif olmali, verilen: 0.0
 $ ros2 param get /maze_explorer safety_margin
 Double value is: 0.4
+$ ros2 param set /maze_explorer safety_margin 0.28
+Set parameter successful

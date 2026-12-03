@@ -2,13 +2,10 @@
 """
 sensor_sim: gurultulu DVL (hiz) olcumu ureten dugum.
 
-Gazebo'nun verdigi GERCEK govde hizini (/auv/ground_truth, OdometryPublisher,
-twist base_link cercevesinde) alir, uzerine Gauss gurultusu VE sabit bir SAPMA
-(bias) ekleyerek DVL benzeri bir hiz sensoru ciktisi uretir: /dvl/twist.
-
-Onemli: gercek konum (ground truth) yalnizca BURADA, gurultulu bir OLCUM uretmek
-icin kullanilir. Uretilen /dvl/twist bir olcumdur, ground truth degildir; fuzyon
-(state_estimator) ve kesif (maze_explorer) yalnizca bu gurultulu olcumu gorur.
+Gazebo hiz kaynagi (/auv/velocity_sensor_source) govde hizina Gauss gurultusu
+VE sabit bir SAPMA (bias) ekleyerek /dvl/twist yayinlar. Kaynak odometri
+mesajinin POZISYON alanlari asla okunmaz ve filtreye aktarilmaz; odevin
+ground-truth konusu yalnizca degerlendirme ve gorsellestirmede kullanilir.
 
 Sensor kesintisi gosterimi: dropout_start >= 0 ise, sim zamani bu degerden
 baslayip dropout_dur saniye boyunca DVL YAYINI DURDURULUR (degerlendirme araci ve
@@ -25,7 +22,7 @@ from nav_msgs.msg import Odometry
 
 
 class SensorSim(Node):
-    """Gercek hizdan gurultulu + bias'li DVL hiz olcumu uretir."""
+    """Gazebo kinematik hizindan gurultulu ve bias'li olcum uretir."""
 
     def __init__(self):
         """Parametreleri yukle, abonelik ve yayinciyi kur."""
@@ -45,11 +42,12 @@ class SensorSim(Node):
         self._drop_start = self.get_parameter('dropout_start').value
         self._drop_dur = self.get_parameter('dropout_dur').value
 
-        self._last_twist = None     # (vx, vy) gercek govde hizi
+        self._last_twist = None     # (vx, vy) Gazebo govde hizi
         self._dropout_announced = False
 
         self.sub = self.create_subscription(
-            Odometry, '/auv/ground_truth', self._on_truth, qos_profile_sensor_data)
+            Odometry, '/auv/velocity_sensor_source', self._on_velocity_source,
+            qos_profile_sensor_data)
         self.pub = self.create_publisher(TwistStamped, '/dvl/twist', 10)
 
         rate = self.get_parameter('publish_rate').value
@@ -58,8 +56,8 @@ class SensorSim(Node):
             f'sensor_sim basladi: DVL gurultu std={self._std} m/s, '
             f'bias=({self._bias_x}, {self._bias_y}) m/s')
 
-    def _on_truth(self, msg: Odometry):
-        """Gercek govde hizini sakla (base_link cercevesi)."""
+    def _on_velocity_source(self, msg: Odometry):
+        """Gazebo kinematik govde hizini sakla (base_link cercevesi)."""
         self._last_twist = (msg.twist.twist.linear.x, msg.twist.twist.linear.y)
 
     def _sim_now(self):

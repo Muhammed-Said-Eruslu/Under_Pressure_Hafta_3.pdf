@@ -1,52 +1,47 @@
-# up_week3 — son durum (2026-12-03)
+# up_week3 — teslim durumu (2026-12-03)
 
-ROS 2 Humble + Gazebo Fortress/DART, WSL Ubuntu-22.04.
-Proje: `~/ros2_ws/src/up_week3`.
-Komutlarda `wsl.exe -d Ubuntu-22.04 bash -c "..."` kullanılır;
-her terminalde `/opt/ros/humble/setup.bash` ve `~/ros2_ws/install/setup.bash` source edilir.
+Ortam: WSL Ubuntu 22.04, ROS 2 Humble, Gazebo Fortress/DART.
+Proje: `~/ros2_ws/src/up_week3`. Windows'tan `wsl.exe -d Ubuntu-22.04 bash -c '...'`
+kullan; `bash -lc` ortam yolunu bozuyor. Her terminalde önce
+`source /opt/ros/humble/setup.bash && source ~/ros2_ws/install/setup.bash`.
 
-## Doğrulama
+## Tamamlanan kanıtlar
 
-- İki 8×8 labirent ve normal/dim ışıkta, ikişer başlangıç pozu ile **8** değerlendirme
-  koşusu yapıldı. Sonuçlar `docs/olcum/eval_*.{md,csv,png}` ve `RAPOR.md` Tablo 1'dedir.
-- **7/8 başarı (%87,5)**; tüm süreler <600 s; tüm koşularda füzyon RMSE < ham RMSE.
-  Sıfır çarpışma 4/8, son konum hatası <%3 yol 6/8. Sınırlar raporda açıklandı.
-- Farklı konumdan `a_dim_start2` tamamlanma bildirdi, fakat değerlendirici gerçek
-  hedef yüzeyi hatasını 0.410 m ölçtü; **başarısız** sayıldı. 4 gerçek engel teması var.
-- Değerlendirici zemin ve aracın kendisiyle teması çarpışma saymıyor; bu,
-  ilk 17 çarpışmalık yanlış sayımın nedeniydi.
-- `a_dim` DVL kesintisi t=60–65 s doğrulandı. Çalışma anında safety_margin 0.4
-  kabul edildi, 0.0 reddedildi, değer 0.28'e geri döndürüldü.
-- `python3 -m flake8 --max-line-length 99 up_week3 tools` temiz.
+- `bash tools/run_delivery_matrix.sh` ile A/B × normal/loş × kuzey/yaw0 son matrisi:
+  **8/8 görev başarısı, 0 fiziksel temas**, 8/8 koşuda füzyon RMSE < ham RMSE.
+  Süreler 53,7–67,7 sim s. Ham dosyalar `docs/olcum/eval_*_delivery.*`,
+  özet `docs/olcum/teslim_ozet.md`, yorum ve tablo `RAPOR.md` içindedir.
+- Son konum hatası 7/8 koşuda kat edilen yolun <%3'ü; B/loş/kuzey %3,02.
+  `RAPOR.md` bunu ve artık DVL bias sürüklenmesini açıklıyor.
+- Ayrı 5 s DVL kesintisi: `docs/olcum/dvl_kesinti.{md,csv,png}`.
+  EKF ortalama hata önce/sırasında/sonrasında 0,191/0,248/0,190 m.
+- Canlı `cruise_speed` 0,42→0,20 komut etkisi, `safety_margin=0` ret:
+  `docs/olcum/param_etki.txt`.
+- Gerçek Gazebo A/B, hedef kamera ve RViz görüntüleri `docs/img/` içinde.
+  Turuncu çeldirici karesi ve `target_detected=false` kanıtı da oradadır.
+- `RAPOR.pdf` üç sayfadır; PDF sayfaları görsel kontrol edildi.
+- `pytest.ini` ayrı paketlerin `prerequisites/` kaynak kopyalarını Week3 test
+  toplamasından çıkarır. Week1/2 kaynakları bu depoda bağımsız paket olarak bulunur.
 
-## Uygulama notları
+## Açık sınırlar
 
-- WSL/llvmpipe `gpu_lidar` ön yönde sahte duvar okuyabiliyor; ilerleme doğrulamalı
-  sağ el keşfi yan okumalar ve fiili hareketle duvarı ayırıyor.
-- DART hareketi küre teker diff-drive. `LIBGL_ALWAYS_SOFTWARE=1` gereklidir.
-- EKF IMU gyro + manyetometre mutlak yaw + gürültülü/bias'lı DVL kullanır.
-- Dedektör `/vision/target_offset` için `PointStamped` yayınlar; explorer aynı tipi dinler.
-- Görsel çeldiriciler çarpışma oluşturmaz; kırmızı hedefin kutusu korunur.
-- Bağımsız değerlendirici `/mission/complete` yanında gerçek hedef toleransını kontrol eder.
+- Adayın kendi sesiyle 6–10 dakikalık kesintisiz demo videosu **çekilmedi**.
+  Çekim akışı `docs/VIDEO_SENARYO.md` içindedir. Bu iş aday tarafından yapılmalı.
+- Kamera 10 Hz yapılandırılmıştır; WSL yazılım render'ında fiili hız çoğunlukla
+  4–9 FPS. Dış çevrede açık kapı yok; araç tek iç başlangıç hücresinde doğar.
+- DVL kesintili keşif stres sürüşünde temaslar gözlendi; sekiz standart koşudan
+  ayrıdır. Tam uygunluk denetimi `docs/UYGUNLUK_DENETIMI.md` içindedir.
 
-## Teslim eksikleri / kullanıcı işi
-
-- `docs/img/rviz_iz.png` karşılaştırmalı iz **grafiğidir**, RViz ekran görüntüsü değildir.
-  WSLg RViz yakalama başarısız oldu. Labirent A/B ve kamera görüntüleri hazır.
-- Kullanıcının kendi anlatımıyla 6–10 dk demo videosu çekilmeli;
-  akış `docs/VIDEO_SENARYO.md` içindedir.
-- Git deposunda uzak adres yok; bu yüzden push ve repo bağlantısı yapılamaz.
-
-## Komutlar
+## Tekrar çalıştırma
 
 ```bash
 cd ~/ros2_ws
+source /opt/ros/humble/setup.bash
 colcon build --packages-select up_week3
+source install/setup.bash
 cd src/up_week3
-python3 tools/make_maze.py worlds
 python3 -m flake8 --max-line-length 99 up_week3 tools
-bash tools/run_mission.sh a normal a_normal 800
-ros2 launch up_week3 week3.launch.py maze:=a gui:=true rviz:=true
+bash tools/run_mission.sh b dim video_demo 800
 ```
 
-WSL süreç temizliğinde `pkill -f "[i]gn gazebo"` gibi bracket kalıbı kullanılır.
+WSL süreç temizliğinde `pkill -f '[i]gn gazebo'` gibi bracket kalıbı kullan.

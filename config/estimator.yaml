@@ -1,6 +1,6 @@
 # EKF sensor fuzyonu parametreleri (state_estimator)
 # q_std: surec gurultusu std [x, y, theta, v, omega]
-# r_*  : olcum gurultusu std (IMU yaw / gyro / DVL hiz)
+# r_*  : olcum kovaryansi (manyetometre yaw / IMU gyro / DVL hiz)
 state_estimator:
   ros__parameters:
     use_sim_time: true

@@ -70,6 +70,7 @@
           <horizontal_fov>1.0472</horizontal_fov>
           <image><width>640</width><height>480</height><format>R8G8B8</format></image>
           <clip><near>0.05</near><far>20.0</far></clip>
+          <noise><type>gaussian</type><mean>0</mean><stddev>0.005</stddev></noise>
         </camera>
       </sensor>
       <!-- Manyetometre: MUTLAK yon referansi. Gazebo IMU'nun orientation'i gyro
@@ -185,8 +186,18 @@
       <odom_publish_frequency>50</odom_publish_frequency>
     </plugin>
 
-    <!-- GERCEK KONUM (ground truth): yalnizca degerlendirme araci ve sensor_sim
-         gurultulu olcum uretimi icin. Fuzyon/kesif KULLANMAZ. -->
+    <!-- Hiz sensoru icin Gazebo kinematik hizi. sensor_sim yalnizca twist
+         alanini alir ve gurultu+bias ekler; pozisyon filtreye aktarilmaz. -->
+    <plugin filename="libignition-gazebo-odometry-publisher-system.so"
+            name="ignition::gazebo::systems::OdometryPublisher">
+      <dimensions>3</dimensions>
+      <odom_frame>world</odom_frame>
+      <robot_base_frame>base_link</robot_base_frame>
+      <odom_topic>/auv/velocity_sensor_source</odom_topic>
+      <odom_publish_frequency>50</odom_publish_frequency>
+    </plugin>
+
+    <!-- GERCEK KONUM (ground truth): yalnizca degerlendirme ve gorsellestirme. -->
     <plugin filename="libignition-gazebo-odometry-publisher-system.so"
             name="ignition::gazebo::systems::OdometryPublisher">
       <dimensions>3</dimensions>

@@ -19,12 +19,15 @@ maze_explorer:
     approach_speed: 0.22      # m/s yaklasma hizi
     vis_kp_ang: 1.2           # offset.x -> yaw kazanci
     approach_kp: 0.6          # mesafe hatasi -> ileri hiz
-    target_distance: 1.0      # m hedef yuzeyine durma mesafesi
-    distance_tol: 0.25        # m mesafe toleransi
+    target_distance: 1.1      # m: 1.0+-0.25 kabul bandinda guvenli setpoint
+    camera_forward_offset: 0.26  # m kamera, lidar merkezinin ilerisinde
+    distance_tol: 0.25        # m: gorsel menzil titresimine dayanikli tutma
     offset_tol: 0.1           # normalize |x| merkez toleransi
     hold_time: 5.0            # s kesintisiz saglama suresi
     confirm_frames: 4         # kararli tespit karesi
-    min_target_area_entry: 0.10    # goruntu alanina gore yakin hedefe gecis
-    min_target_area_keep: 0.05     # yaklasma sirasinda asgari gorunur alan
-    max_target_area_hold: 0.10     # hedef fazla yakin iken tutmayi baslatma
-    max_target_vertical_entry: 0.7 # duvar ustundeki kucuk parcayi reddet
+    min_target_area_entry: 0.002   # alan + hareketten menzil ile erken gecis
+    min_target_area_keep: 0.0005   # uzak/kismen ortulu hedefi izlemeye devam et
+    min_target_height_hold: 52.0   # px: hedef gorunur yuksekligi (isik degisimi dayanikli)
+    max_target_height_hold: 76.0   # px: asiri yakin goruntude tutmayi baslatma
+    max_target_area_hold: 0.08     # hedef fazla yakin iken tutmayi baslatma
+    max_target_vertical_entry: 0.95 # uzaktan ustte gorunen hedef de izlenir

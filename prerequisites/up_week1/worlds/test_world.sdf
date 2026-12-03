@@ -1,0 +1,227 @@
+<?xml version="1.0" ?>
+<sdf version="1.8">
+  <world name="up_test_world">
+
+    <!-- Fizik adımı ve gerçek zaman oranı açıkça tanımlı -->
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <!-- Temel Gazebo sistem eklentileri -->
+    <plugin filename="libignition-gazebo-physics-system.so" name="ignition::gazebo::systems::Physics"/>
+    <plugin filename="libignition-gazebo-user-commands-system.so" name="ignition::gazebo::systems::UserCommands"/>
+    <plugin filename="libignition-gazebo-scene-broadcaster-system.so" name="ignition::gazebo::systems::SceneBroadcaster"/>
+    <plugin filename="libignition-gazebo-sensors-system.so" name="ignition::gazebo::systems::Sensors">
+      <render_engine>ogre</render_engine>
+    </plugin>
+
+    <!-- SU ALTI FİZİĞİ: Kademeli kaldırma kuvveti.
+         z < 4 m: su (1000 kg/m3), z >= 4 m: hava (1 kg/m3).
+         Böylece su yüzeyi z = 4 m'de olur, sahnenin tamamı su altında kalır
+         ve şamandıra sonsuza kadar yükselmek yerine yüzeyde durur. -->
+    <plugin filename="libignition-gazebo-buoyancy-system.so" name="ignition::gazebo::systems::Buoyancy">
+      <graded_buoyancy>
+        <default_density>1000</default_density>
+        <density_change>
+          <above_depth>4.0</above_depth>
+          <density>1</density>
+        </density_change>
+      </graded_buoyancy>
+    </plugin>
+
+    <!-- SENSÖR: IMU sistem eklentisi -->
+    <plugin filename="libignition-gazebo-imu-system.so" name="ignition::gazebo::systems::Imu"/>
+
+    <!-- SU ALTI GÖRSELLİĞİ: mavi-yeşil ortam ışığı ve arka plan.
+         Not: Fortress'in render motorları (ogre/ogre2) <fog> etiketini uygulamıyor
+         (kamera karesiyle doğrulandı). Etiket ileriye dönük uyumluluk için duruyor. -->
+    <scene>
+      <ambient>0.3 0.4 0.5 1.0</ambient>
+      <background>0.0 0.2 0.4 1.0</background>
+      <grid>false</grid>
+      <fog>
+        <type>linear</type>
+        <color>0.0 0.2 0.4 1.0</color>
+        <start>2.0</start>
+        <end>10.0</end>
+      </fog>
+    </scene>
+
+    <!-- Yönlü ışık; WSL2 yazılım render'ında performans için gölge kapalı -->
+    <light type="directional" name="sun">
+      <cast_shadows>false</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.9 1.0 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+
+    <!-- 8 x 8 m zemin (deniz tabanı) -->
+    <model name="ground_plane">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>8 8</size></plane></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>8 8</size></plane></geometry>
+          <material>
+            <ambient>0.5 0.5 0.45 1</ambient>
+            <diffuse>0.6 0.6 0.55 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Sabit engeller (kutu, silindir, küre) -->
+    <model name="obstacle_box">
+      <static>true</static>
+      <pose>1 1 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>1 1 1</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>1 1 1</size></box></geometry>
+          <material><ambient>0.2 0.2 0.8 1</ambient><diffuse>0.2 0.2 0.8 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="obstacle_cylinder">
+      <static>true</static>
+      <pose>-1.5 2 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cylinder><radius>0.5</radius><length>1</length></cylinder></geometry></collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.5</radius><length>1</length></cylinder></geometry>
+          <material><ambient>0.2 0.8 0.2 1</ambient><diffuse>0.2 0.8 0.2 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="obstacle_sphere">
+      <static>true</static>
+      <pose>2 -1.5 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><sphere><radius>0.5</radius></sphere></geometry></collision>
+        <visual name="visual">
+          <geometry><sphere><radius>0.5</radius></sphere></geometry>
+          <material><ambient>0.8 0.8 0.2 1</ambient><diffuse>0.8 0.8 0.2 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Kırmızı hedef -->
+    <model name="red_target">
+      <static>true</static>
+      <pose>0 3 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.6 0.6 0.6</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.6 0.6 0.6</size></box></geometry>
+          <material><ambient>1 0 0 1</ambient><diffuse>1 0 0 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- FİZİK VE SENSÖR TESTİ: yüzen şamandıra + IMU.
+         Hacim = 4/3*pi*0.25^3 = 0.0654 m3 -> suda tam batıkken ~641 N kaldırma,
+         ağırlık 5 kg * 9.8 = 49 N. Tabana yakın başlar, sürüklenme kuvvetine karşı
+         yükselir ve z = 4 m'deki yüzeyde yüzer.
+         Katı küre eylemsizliği: 2/5 * m * r^2 = 0.125 kg*m2 -->
+    <model name="floating_buoy">
+      <static>false</static>
+      <pose>-1 -1 0.5 0 0 0</pose>
+      <link name="link">
+        <inertial>
+          <mass>5.0</mass>
+          <inertia>
+            <ixx>0.125</ixx><ixy>0</ixy><ixz>0</ixz>
+            <iyy>0.125</iyy><iyz>0</iyz>
+            <izz>0.125</izz>
+          </inertia>
+        </inertial>
+        <collision name="collision"><geometry><sphere><radius>0.25</radius></sphere></geometry></collision>
+        <visual name="visual">
+          <geometry><sphere><radius>0.25</radius></sphere></geometry>
+          <material><ambient>1 1 0 1</ambient><diffuse>1 1 0 1</diffuse></material>
+        </visual>
+
+        <sensor name="imu_sensor" type="imu">
+          <always_on>1</always_on>
+          <update_rate>100</update_rate>
+          <topic>/imu/data</topic>
+        </sensor>
+      </link>
+
+      <!-- SU ALTI AKIŞKAN FİZİĞİ (Fossen hidrodinamik modeli, SNAME notasyonu).
+           Katsayılar r = 0.25 m küre için türetildi (rho = 1000 kg/m3):
+           - Ek kütle (added mass): 0.5 * rho * V = 0.5 * 1000 * 0.0654 = 32.7 kg
+             (her öteleme ekseni; küre simetrik olduğu için dönme ek kütlesi 0)
+           - Karesel sürükleme: 0.5 * rho * Cd * A = 0.5 * 1000 * 0.47 * 0.196 = 46.2 N*s2/m2
+           - Doğrusal sönüm: x/y'de küçük viskoz terim; z'de yüzeydeki dalga radyasyon
+             sönümünün yaklaşığı (yoksa şamandıra yüzeyde uzun süre zıplar).
+           - Akıntı: varsayılan 0. Çalışma anında Gazebo'daki /ocean_current topic'i
+             (ROS tarafında /ocean_current, geometry_msgs/Vector3) ile değiştirilir.
+           Teorik limit yükselme hızı: 592 N = 46.2 v^2 + 5 v  ->  v ~ 3.5 m/s
+           NOT: Ek kütle katsayıları tanımlı ama disable_added_mass ile kapalı.
+           Fortress bu terimi açık (explicit) yöntemle uyguluyor; ek kütle / gövde
+           kütlesi = 32.7 / 5 ~ 6.5 olunca sayısal olarak patlıyor (test edildi:
+           ODE aabbBound hatası). Ek kütlesi gövde kütlesinden küçük ağır bir araçta
+           (gerçek AUV) açılabilir. -->
+      <plugin filename="libignition-gazebo-hydrodynamics-system.so" name="ignition::gazebo::systems::Hydrodynamics">
+        <link_name>link</link_name>
+        <xDotU>-32.7</xDotU><yDotV>-32.7</yDotV><zDotW>-32.7</zDotW>
+        <kDotP>0</kDotP><mDotQ>0</mDotQ><nDotR>0</nDotR>
+        <xU>-5</xU><xUabsU>-46.2</xUabsU>
+        <yV>-5</yV><yVabsV>-46.2</yVabsV>
+        <zW>-30</zW><zWabsW>-46.2</zWabsW>
+        <kP>-0.1</kP><kPabsP>-0.05</kPabsP>
+        <mQ>-0.1</mQ><mQabsQ>-0.05</mQabsQ>
+        <nR>-0.1</nR><nRabsR>-0.05</nRabsR>
+        <default_current>0 0 0</default_current>
+        <disable_added_mass>true</disable_added_mass>
+      </plugin>
+    </model>
+
+    <!-- Sabit kamera (araca bağlı değil); +y yönüne bakıyor -->
+    <model name="static_camera_model">
+      <static>true</static>
+      <pose>0 -3 1.5 0 0 1.5708</pose>
+      <link name="link">
+        <sensor name="camera" type="camera">
+          <camera>
+            <horizontal_fov>1.047</horizontal_fov>
+            <image><width>640</width><height>480</height><format>RGB_INT8</format></image>
+            <clip><near>0.1</near><far>100</far></clip>
+          </camera>
+          <always_on>1</always_on>
+          <update_rate>10</update_rate>
+          <visualize>true</visualize>
+          <topic>/camera/image_raw</topic>
+        </sensor>
+
+        <!-- SU GÖRÜNÜMÜ için derinlik kamerası: RGB kamerayla aynı poz, aynı FOV ve
+             aynı 4:3 oran. underwater_effect düğümü bu derinliği kullanarak su altı
+             ışık sönümlemesini RGB görüntüye uygular.
+             Kamera sabit ve sahnede hareket eden tek nesne şamandıra olduğundan
+             derinlik haritası neredeyse değişmez: yarı çözünürlük ve 1 Hz yeterli.
+             (WSL2'de 10 Hz derinlik render'ı RGB kamerayı ~6 Hz'den ~1-2 Hz'e
+             düşürüyordu; ölçüldü.) -->
+        <sensor name="depth_camera" type="depth_camera">
+          <camera>
+            <horizontal_fov>1.047</horizontal_fov>
+            <image><width>320</width><height>240</height><format>R_FLOAT32</format></image>
+            <clip><near>0.1</near><far>30</far></clip>
+          </camera>
+          <always_on>1</always_on>
+          <update_rate>1</update_rate>
+          <visualize>false</visualize>
+          <topic>/camera/depth</topic>
+        </sensor>
+      </link>
+    </model>
+
+  </world>
+</sdf>

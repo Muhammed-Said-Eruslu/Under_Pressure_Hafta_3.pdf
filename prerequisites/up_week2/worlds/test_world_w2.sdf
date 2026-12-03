@@ -1,0 +1,237 @@
+<?xml version="1.0" ?>
+<!--
+  up_week2 dünyası. 1. haftanın sahnesi (worlds/test_world.sdf) korunarak
+  üzerine 2. hafta nesneleri eklendi:
+    - red_target artık hareketli (target_mover /world/up_test_world/set_pose ile taşır)
+      ve kamera yüksekliğinde (z = 1.4 m) duruyor; böylece yolu boyunca diğer
+      nesnelerle görüntüde çakışmıyor.
+    - occluder_wall: kamera ile hedef yolu arasında gri duvar (kapanma testi).
+    - distractor_orange: kırmızıya yakın tonda çeldirici.
+    - obstacle_box (mavi) ve obstacle_cylinder (yeşil): kırmızıdan belirgin farklı çeldiriciler.
+
+  Aydınlatma: bu dosya "normal" yapılandırmadır. lighting:=dim verildiğinde
+  week2.launch.py bu dosyanın kopyasını üretir ve sahnedeki ışık şiddetlerini
+  (scene/ambient, light/diffuse, light/specular) 0.5 ile çarpar.
+
+  Kamera geometrisi (hesaplar için): kamera (0, -3, 1.5)'te +y'ye bakıyor,
+  yatay FOV 60 derece, 640x480 -> odak uzaklığı f = 320 / tan(30) = 554 piksel.
+  Görüntüde sağ = dünya +x, aşağı = dünya -z.
+-->
+<sdf version="1.8">
+  <world name="up_test_world">
+
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <plugin filename="libignition-gazebo-physics-system.so" name="ignition::gazebo::systems::Physics"/>
+    <!-- UserCommands: /world/up_test_world/set_pose servisini sağlar (target_mover bunu kullanır) -->
+    <plugin filename="libignition-gazebo-user-commands-system.so" name="ignition::gazebo::systems::UserCommands"/>
+    <plugin filename="libignition-gazebo-scene-broadcaster-system.so" name="ignition::gazebo::systems::SceneBroadcaster"/>
+    <plugin filename="libignition-gazebo-sensors-system.so" name="ignition::gazebo::systems::Sensors">
+      <render_engine>ogre</render_engine>
+    </plugin>
+
+    <!-- 1. hafta: kademeli kaldırma kuvveti (z < 4 m su) -->
+    <plugin filename="libignition-gazebo-buoyancy-system.so" name="ignition::gazebo::systems::Buoyancy">
+      <graded_buoyancy>
+        <default_density>1000</default_density>
+        <density_change>
+          <above_depth>4.0</above_depth>
+          <density>1</density>
+        </density_change>
+      </graded_buoyancy>
+    </plugin>
+
+    <plugin filename="libignition-gazebo-imu-system.so" name="ignition::gazebo::systems::Imu"/>
+
+    <!-- AYDINLATMA (normal). ambient ve ışığın diffuse/specular değerleri
+         lighting:=dim'de yarıya indirilir. background ışık değil, değişmez. -->
+    <scene>
+      <ambient>0.3 0.4 0.5 1.0</ambient>
+      <background>0.0 0.2 0.4 1.0</background>
+      <grid>false</grid>
+    </scene>
+
+    <light type="directional" name="sun">
+      <cast_shadows>false</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.9 1.0 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+
+    <!-- 8 x 8 m zemin -->
+    <model name="ground_plane">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>8 8</size></plane></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>8 8</size></plane></geometry>
+          <material>
+            <ambient>0.5 0.5 0.45 1</ambient>
+            <diffuse>0.6 0.6 0.55 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- 1. hafta sabit nesneleri. Mavi kutu ve yeşil silindir aynı zamanda
+         "kırmızıdan belirgin farklı" çeldiricilerdir (ikisi de kadrajda). -->
+    <model name="obstacle_box">
+      <static>true</static>
+      <pose>1 1 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>1 1 1</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>1 1 1</size></box></geometry>
+          <material><ambient>0.2 0.2 0.8 1</ambient><diffuse>0.2 0.2 0.8 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="obstacle_cylinder">
+      <static>true</static>
+      <pose>-1.5 2 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cylinder><radius>0.5</radius><length>1</length></cylinder></geometry></collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.5</radius><length>1</length></cylinder></geometry>
+          <material><ambient>0.2 0.8 0.2 1</ambient><diffuse>0.2 0.8 0.2 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="obstacle_sphere">
+      <static>true</static>
+      <pose>2 -1.5 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><sphere><radius>0.5</radius></sphere></geometry></collision>
+        <visual name="visual">
+          <geometry><sphere><radius>0.5</radius></sphere></geometry>
+          <material><ambient>0.8 0.8 0.2 1</ambient><diffuse>0.8 0.8 0.2 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- KIRMIZI HEDEF (tek gerçek hedef). static: fizik onu itmez/batırmaz,
+         konumunu yalnızca set_pose değiştirir. Başlangıç pozu = yolun ilk
+         noktası; use_mover:=false iken hedef burada sabit kalır. -->
+    <model name="red_target">
+      <static>true</static>
+      <pose>-2 3 1.4 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.6 0.6 0.6</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.6 0.6 0.6</size></box></geometry>
+          <material><ambient>1 0 0 1</ambient><diffuse>1 0 0 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ENGEL: kamera ile hedef yolu (y = 3) arasında, y = 2'de gri duvar.
+         Genişlik 1 m: hedef merkezi x ~ [-0.25, 0.25] aralığındayken tamamen,
+         kenarlara yakınken kısmen kapanır. Gri (doygunluk düşük) olduğu için
+         renk maskesine girmez. -->
+    <model name="occluder_wall">
+      <static>true</static>
+      <pose>0 2 1.1 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>1.0 0.2 2.2</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>1.0 0.2 2.2</size></box></geometry>
+          <material><ambient>0.5 0.5 0.5 1</ambient><diffuse>0.5 0.5 0.5 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ÇELDİRİCİ (kırmızıya yakın): turuncu küp, hedefle aynı şekil ki
+         ayırt edici tek özellik renk olsun. Turuncunun tonu (HSV H ~ 18-20,
+         OpenCV ölçeği 0-179) kırmızının (H ~ 0) yakınında ama eşik dışında. -->
+    <model name="distractor_orange">
+      <static>true</static>
+      <pose>-0.7 0.8 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.5 0.5 0.5</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.5 0.5 0.5</size></box></geometry>
+          <material><ambient>1 0.5 0 1</ambient><diffuse>1 0.5 0 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- 1. hafta: yüzen şamandıra + IMU (kadraj dışında, z ~ 4.17'de yüzer) -->
+    <model name="floating_buoy">
+      <static>false</static>
+      <pose>-1 -1 0.5 0 0 0</pose>
+      <link name="link">
+        <inertial>
+          <mass>5.0</mass>
+          <inertia>
+            <ixx>0.125</ixx><ixy>0</ixy><ixz>0</ixz>
+            <iyy>0.125</iyy><iyz>0</iyz>
+            <izz>0.125</izz>
+          </inertia>
+        </inertial>
+        <collision name="collision"><geometry><sphere><radius>0.25</radius></sphere></geometry></collision>
+        <visual name="visual">
+          <geometry><sphere><radius>0.25</radius></sphere></geometry>
+          <material><ambient>1 1 0 1</ambient><diffuse>1 1 0 1</diffuse></material>
+        </visual>
+        <sensor name="imu_sensor" type="imu">
+          <always_on>1</always_on>
+          <update_rate>100</update_rate>
+          <topic>/imu/data</topic>
+        </sensor>
+      </link>
+      <plugin filename="libignition-gazebo-hydrodynamics-system.so" name="ignition::gazebo::systems::Hydrodynamics">
+        <link_name>link</link_name>
+        <xDotU>-32.7</xDotU><yDotV>-32.7</yDotV><zDotW>-32.7</zDotW>
+        <kDotP>0</kDotP><mDotQ>0</mDotQ><nDotR>0</nDotR>
+        <xU>-5</xU><xUabsU>-46.2</xUabsU>
+        <yV>-5</yV><yVabsV>-46.2</yVabsV>
+        <zW>-30</zW><zWabsW>-46.2</zWabsW>
+        <kP>-0.1</kP><kPabsP>-0.05</kPabsP>
+        <mQ>-0.1</mQ><mQabsQ>-0.05</mQabsQ>
+        <nR>-0.1</nR><nRabsR>-0.05</nRabsR>
+        <default_current>0 0 0</default_current>
+        <disable_added_mass>true</disable_added_mass>
+      </plugin>
+    </model>
+
+    <!-- Sabit kamera: 1. haftadakiyle aynı -->
+    <model name="static_camera_model">
+      <static>true</static>
+      <pose>0 -3 1.5 0 0 1.5708</pose>
+      <link name="link">
+        <sensor name="camera" type="camera">
+          <camera>
+            <horizontal_fov>1.047</horizontal_fov>
+            <image><width>640</width><height>480</height><format>RGB_INT8</format></image>
+            <clip><near>0.1</near><far>100</far></clip>
+          </camera>
+          <always_on>1</always_on>
+          <update_rate>10</update_rate>
+          <visualize>true</visualize>
+          <topic>/camera/image_raw</topic>
+        </sensor>
+        <sensor name="depth_camera" type="depth_camera">
+          <camera>
+            <horizontal_fov>1.047</horizontal_fov>
+            <image><width>320</width><height>240</height><format>R_FLOAT32</format></image>
+            <clip><near>0.1</near><far>30</far></clip>
+          </camera>
+          <always_on>1</always_on>
+          <update_rate>1</update_rate>
+          <visualize>false</visualize>
+          <topic>/camera/depth</topic>
+        </sensor>
+      </link>
+    </model>
+
+  </world>
+</sdf>

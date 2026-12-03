@@ -1,0 +1,21 @@
+# red_target_detector parametreleri (normal aydinlatma).
+# Esikler, simulasyondan alinan karelerde olculen HSV degerlerine gore secildi
+# (OpenCV olcegi: H 0-179, S ve V 0-255):
+#   kirmizi hedef     H = 0,      S = 255, V = 97 (karanlik yuz) - 178 (aydinlik yuz)
+#   turuncu celdirici H = 18-19,  S = 255
+#   gri duvar / zemin S = 94 / 50 (doygunluk dusuk)
+#   arka plan / mavi  H = 105 / 118
+red_target_detector:
+  ros__parameters:
+    # H araligi 170 -> 179 -> 0 -> 8 (alt H > ust H oldugu icin sarar).
+    # Ust sinir 8: kirmizi (0) ile turuncu (18) arasinin ortasi.
+    # S >= 120: gri duvar ve zemin elenir.
+    # V >= 50: hedefin en karanlik yuzunun (97) yaklasik yarisi.
+    hsv_lower: [170, 120, 50]
+    hsv_upper: [8, 255, 255]
+    min_area: 150          # piksel^2; hedef 6 m'de ~4000 px2
+    morph_kernel: 5        # acma + kapama cekirdegi (piksel)
+    confirm_frames: 2      # tek karelik gurultu "var" yapamaz
+    lost_frames: 2         # tek karelik kayip "yok" yapamaz
+    stream_timeout: 1.0    # saniye
+    publish_debug: true

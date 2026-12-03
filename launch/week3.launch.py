@@ -50,6 +50,13 @@ def prepare_world(src, lighting, maze):
     amb = world.find('scene/ambient')
     if amb is not None:
         _scale(amb, DIM_FACTOR)
+    # GUI gorunumu sensorlerden bagimsizdir; los sahnede de okunabilir kalsin.
+    gui_ambient = world.find('gui/plugin/ambient_light')
+    if gui_ambient is not None:
+        gui_ambient.text = '0.5 0.5 0.5'
+    gui_background = world.find('gui/plugin/background_color')
+    if gui_background is not None:
+        gui_background.text = '0.65 0.65 0.65'
     for light in world.iter('light'):
         for tag in ('diffuse', 'specular'):
             e = light.find(tag)

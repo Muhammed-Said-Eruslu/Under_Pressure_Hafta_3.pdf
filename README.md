@@ -81,6 +81,11 @@ ros2 launch up_week3 week3.launch.py rviz:=true
 ros2 launch up_week3 week3.launch.py dropout_start:=60
 ```
 
+Gazebo arayuzu `gui:=true` iken dunya dosyasindaki ustten kamera ayariyla acilir;
+labirentin tamami kadraja girer. WSL canli arayuzu los isikta koyu render
+edebilir. Video kosusunda `gui:=false rviz:=true` daha okunakli goruntu verir;
+Gazebo sunucusu ve sensorler yine calisir. Genel Gazebo gorunumu `docs/img/`dedir.
+
 | Launch argumani | Varsayilan | Anlami |
 |---|---|---|
 | `maze` | `a` | Labirent secimi: `a` veya `b` |
@@ -408,4 +413,4 @@ ham olcumler [`docs/olcum/`](docs/olcum/), PDF ister denetimi
 [`docs/UYGUNLUK_DENETIMI.md`](docs/UYGUNLUK_DENETIMI.md) icindedir.
 Bes saniyelik DVL kesintisi ve canli parametre degisikligi ayri kanitlandi.
 Adayin kendi sesiyle 6–10 dakikalik kesintisiz demo videosu henuz cekilmemistir;
-[`docs/VIDEO_SENARYO.md`](docs/VIDEO_SENARYO.md) cekim akisidir.
+[`docs/VIDEO_KONUSMA_METNI.md`](docs/VIDEO_KONUSMA_METNI.md) sade cekim akisidir.

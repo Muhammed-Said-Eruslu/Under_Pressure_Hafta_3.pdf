@@ -24,8 +24,13 @@ Kaynak: `Under_Pressure_Hafta_3.pdf`, 4 sayfa. Bu tablo belge isterlerini kod, g
 | 5 s hız kaynağı kesintisinde konum hatası değişimi | `dvl_kesinti.{md,csv,png}`: EKF 0,191→0,248→0,190 m | Doğrulandı; ayrı kesintili keşif stresinde duvar teması riski görüldü |
 | Dört gerçek ekran görüntüsü | `maze_a_gazebo.png`, `maze_b_gazebo.png`, `kamera_tespit.png`, `rviz_gercek.png` | Doğrulandı; plan/çizim yerine gerçek Gazebo ve RViz yakalaması |
 | Kaynak, bağımlılıklar, README, rapor ve AI açıklaması | Bu depo, `prerequisites/`, `README.md`, üç sayfalık `RAPOR.pdf`, kaynaklar | Doğrulandı; PDF sayfaları görsel denetlendi |
-| GitHub erişimi ve teslim commit/etiketi | `https://github.com/Muhammed-Said-Eruslu/Under_Pressure_Hafta_3.pdf`, `teslim-hafta3-final` etiketi | Açık depo, uzak `main` ve teslim etiketi doğrulandı |
+| GitHub erişimi ve teslim commit/etiketi | `https://github.com/Muhammed-Said-Eruslu/Under_Pressure_Hafta_3.pdf`; ilk teslim `teslim-hafta3-final`, GUI/metin düzeltmesi `teslim-hafta3-gui-fix` | Açık depo; iki sürüm ayrı etiketlerde |
 | Adayın kendi sesiyle 6–10 dk demo, kesintisiz tam koşu | `docs/VIDEO_SENARYO.md` yalnız çekim akışıdır | **Eksik; adayın kaydetmesi gerekir** |
 | İlandan itibaren 7 gün ve bireysel çalışma; görüşmede kodu açıklama/değiştirme | İlan tarihi ve görüşme henüz sağlanmadı | Dış bağlam gerektirir, doğrulanamaz |
 
 **Denetim sonucu:** Yazılımın standart sekizli matrisi başarı ve sıfır temas hedeflerini sağlıyor. “Tam uyum / 0 eksik” denemez: kişisel anlatımlı video yok, WSL'de fiili kamera hızı 10 Hz'i sürekli tutmuyor, bir koşuda konum oranı %3,02 ve dış sınırda açık fiziksel giriş yok. Kesintili stres sürüşünde görülen temaslar ayrıca raporlanmıştır.
+
+**4 Aralık GUI ek kontrolü:** Gazebo labirentleri artık üstten kadrajla açılıyor.
+B/loş ek koşusu da başarılı ve 0 temaslıydı; son konum hatası %3,1 olduğundan
+%3 hedefi hâlâ koşulsuz sağlanmıyor. WSL'nin canlı Gazebo görüntüsü loşta koyu
+kalabildiği için video akışı RViz'i kullanır; Gazebo sunucusu arka planda çalışır.
